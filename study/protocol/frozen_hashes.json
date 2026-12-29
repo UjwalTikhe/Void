@@ -1,0 +1,10 @@
+{
+  "frozen_at_utc": "2026-12-26T21:54:30.498058+00:00",
+  "sha256": {
+    "protocol/FROZEN_PROTOCOL.md": "f381439b00c7ac6adf7808972197e431d85973e70561dc28ed713ff01a48f5ee",
+    "protocol/protocol_config.json": "b5e33826929c0046dcef7c6d3a62cf87b09a2d08951e2a1ee6695e4b812a3203",
+    "data/dataset_manifest.json": "9a028ac13e62d0fd09ebc90fd5e6e8f76ad9ddd123fe17a2af580a9fd362c34e",
+    "data/questions_dev.jsonl": "c359c4a042bc8c6370038f4a7371bed88ad005a11219e0478e9148b5a403cf80",
+    "data/questions_test.jsonl": "27646d0a1deb6fbd53eefef71c64df92b4bb0e9b7057ff01ce0bb66b5db793a0"
+  }
+}

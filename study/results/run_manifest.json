@@ -1,0 +1,53 @@
+{
+  "completed_at_utc": "2026-12-27T10:47:18.694903+00:00",
+  "protocol_version": "1.0.0-pilot",
+  "study_label": "PILOT_BENCHMARK_NOT_FULL_20_DATASET_STUDY",
+  "executed_model": {
+    "name": "llama3.2:latest",
+    "provider": "ollama",
+    "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+    "parameter_size": "3.2B",
+    "quantization_level": "Q4_K_M",
+    "status": "AVAILABLE"
+  },
+  "unrun_models": [
+    {
+      "name": "qwen2.5:7b",
+      "provider": "ollama",
+      "reason": "Not pulled locally; no silent substitution with qwen2.5-coder-14b-abliterated:latest."
+    },
+    {
+      "name": "cloud_model",
+      "provider": "openai_or_gemini",
+      "reason": "LLM_API_KEY blank in backend/.env; no API credentials configured."
+    }
+  ],
+  "embedding_mode": {
+    "provider": "local_fallback_hashing",
+    "reason": "sentence-transformers and torch not installed in backend/.venv; HashingVectorizer(n_features=384, fallback_weight=0.15) used.",
+    "is_semantic": false
+  },
+  "vector_store": "InMemoryVectorStore (Docker/Qdrant daemon stopped)",
+  "total_planned_calls": 504,
+  "configs": [
+    "A",
+    "B",
+    "B_matched",
+    "B_src",
+    "C",
+    "D",
+    "E"
+  ],
+  "seeds": [
+    42,
+    123
+  ],
+  "frozen_hashes": {
+    "protocol/FROZEN_PROTOCOL.md": "f381439b00c7ac6adf7808972197e431d85973e70561dc28ed713ff01a48f5ee",
+    "protocol/protocol_config.json": "b5e33826929c0046dcef7c6d3a62cf87b09a2d08951e2a1ee6695e4b812a3203",
+    "data/dataset_manifest.json": "9a028ac13e62d0fd09ebc90fd5e6e8f76ad9ddd123fe17a2af580a9fd362c34e",
+    "data/questions_dev.jsonl": "c359c4a042bc8c6370038f4a7371bed88ad005a11219e0478e9148b5a403cf80",
+    "data/questions_test.jsonl": "27646d0a1deb6fbd53eefef71c64df92b4bb0e9b7057ff01ce0bb66b5db793a0"
+  },
+  "output_file": "results\\raw_outputs.jsonl"
+}

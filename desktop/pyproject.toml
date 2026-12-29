@@ -1,0 +1,66 @@
+[project]
+name = "datamentor-desktop"
+version = "0.2.0"
+description = "DataMentor AI - native PyQt6 desktop workspace"
+authors = [
+    {name = "Ujwal Tikhe"}
+]
+requires-python = ">=3.11"
+dependencies = [
+    # Runtime for the standalone client.  No browser, web server, MongoDB,
+    # Redis, or LLM package is required to open the application.
+    "PyQt6>=6.6.0",
+    "openpyxl>=3.1.0",
+    "pyinstaller>=6.0.0",
+    "requests>=2.31.0",
+]
+
+[project.optional-dependencies]
+# Optional richer spreadsheet support for legacy .xls files.
+excel = [
+    "pandas>=2.0.0",
+    "xlrd>=2.0.0",
+]
+# Install this group when the desktop-to-backend bridge is enabled.
+backend = [
+    "pydantic>=2.0.0",
+    "pydantic-settings>=2.0.0",
+    "pandas>=2.0.0",
+    "numpy>=1.24.0",
+    "motor>=3.3.0",
+    "redis>=5.0.0",
+    "celery>=5.3.0",
+    "requests>=2.31.0",
+]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-qt>=4.2.0",
+    "ruff>=0.1.0",
+    "black>=23.0.0",
+]
+
+[project.scripts]
+datamentor-desktop = "main:main"
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = ["main"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["app*"]
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

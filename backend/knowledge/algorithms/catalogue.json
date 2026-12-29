@@ -1,0 +1,731 @@
+{
+  "version": "1.0.0",
+  "algorithms": [
+    {
+      "id": "linear_regression",
+      "name": "Linear Regression",
+      "category": "regression",
+      "task_types": ["regression"],
+      "description": "Models a linear relationship between the input features and a continuous target by fitting the best-fit hyperplane via least squares.",
+      "strengths": [
+        "Highly interpretable coefficients",
+        "Fast to train and predict",
+        "Works well with small datasets",
+        "No hyperparameter tuning required"
+      ],
+      "weaknesses": [
+        "Captures only linear relationships",
+        "Sensitive to outliers",
+        "Assumes feature independence",
+        "Poor with multicollinearity"
+      ],
+      "interpretability": 5,
+      "training_speed": "fast",
+      "handles_categorical": "encoded",
+      "needs_feature_scaling": false,
+      "robust_to_outliers": false,
+      "robust_to_imbalance": true,
+      "handles_multicollinearity": false,
+      "min_rows_recommended": 50,
+      "hyperparameter_sensitivity": "low",
+      "assumptions": [
+        "Linear relationship between features and target",
+        "Residuals are normally distributed with constant variance",
+        "Features are not strongly correlated with each other"
+      ],
+      "use_when": [
+        "The relationship is expected to be roughly linear",
+        "Interpretability of each feature's effect is important",
+        "A fast, simple baseline is needed"
+      ],
+      "avoid_when": [
+        "Strong non-linear relationships are present",
+        "The dataset contains heavy outliers or correlated features"
+      ],
+      "preprocessing_hints": ["imputation", "encoding", "skew_transform", "outlier_treatment"]
+    },
+    {
+      "id": "decision_tree_regressor",
+      "name": "Decision Tree Regressor",
+      "category": "regression",
+      "task_types": ["regression"],
+      "description": "Predicts a continuous target by learning a tree of if-then splits that recursively partitions the feature space.",
+      "strengths": [
+        "Easy to visualize and explain",
+        "Handles non-linear relationships",
+        "No feature scaling needed",
+        "Handles both numerical and categorical features after encoding"
+      ],
+      "weaknesses": [
+        "Prone to overfitting on deep trees",
+        "Unstable: small data changes alter the structure",
+        "Poor extrapolation beyond training range"
+      ],
+      "interpretability": 4,
+      "training_speed": "fast",
+      "handles_categorical": "encoded",
+      "needs_feature_scaling": false,
+      "robust_to_outliers": true,
+      "robust_to_imbalance": true,
+      "handles_multicollinearity": true,
+      "min_rows_recommended": 100,
+      "hyperparameter_sensitivity": "medium",
+      "assumptions": [
+        "No strong distributional assumptions",
+        "Axis-aligned splits are expressive enough"
+      ],
+      "use_when": [
+        "A transparent, explainable model is required",
+        "The data has non-linear patterns",
+        "Features are on very different scales"
+      ],
+      "avoid_when": [
+        "A very smooth, stable predictor is needed",
+        "The dataset is tiny and the tree would overfit"
+      ],
+      "preprocessing_hints": ["imputation", "encoding"]
+    },
+    {
+      "id": "random_forest_regressor",
+      "name": "Random Forest Regressor",
+      "category": "regression",
+      "task_types": ["regression"],
+      "description": "An ensemble of decision trees trained on bootstrap samples with random feature subsets; predictions are averaged.",
+      "strengths": [
+        "Strong predictive accuracy with little tuning",
+        "Robust to outliers and noise",
+        "Handles non-linear relationships",
+        "Provides feature-importance estimates"
+      ],
+      "weaknesses": [
+        "Less interpretable than a single tree",
+        "Slower to train and predict on large datasets",
+        "High memory footprint with many trees"
+      ],
+      "interpretability": 2,
+      "training_speed": "medium",
+      "handles_categorical": "encoded",
+      "needs_feature_scaling": false,
+      "robust_to_outliers": true,
+      "robust_to_imbalance": true,
+      "handles_multicollinearity": true,
+      "min_rows_recommended": 200,
+      "hyperparameter_sensitivity": "medium",
+      "assumptions": [
+        "Ensemble averaging improves over single trees",
+        "No strong distributional assumptions"
+      ],
+      "use_when": [
+        "High accuracy matters more than full interpretability",
+        "The data is noisy or has outliers",
+        "A strong default for tabular regression is needed"
+      ],
+      "avoid_when": [
+        "A fully explainable single model is mandated",
+        "Prediction latency must be minimal"
+      ],
+      "preprocessing_hints": ["imputation", "encoding"]
+    },
+    {
+      "id": "gradient_boosting_regressor",
+      "name": "Gradient Boosting Regressor",
+      "category": "regression",
+      "task_types": ["regression"],
+      "description": "Builds trees sequentially, each correcting the residual errors of the previous, producing a strong additive model.",
+      "strengths": [
+        "Among the best accuracies on tabular data",
+        "Captures complex interactions",
+        "Handles mixed feature types after encoding"
+      ],
+      "weaknesses": [
+        "Sensitive to hyperparameter choices",
+        "Slower to train than random forest",
+        "Can overfit noisy targets without regularization",
+        "Least interpretable of the tree ensembles"
+      ],
+      "interpretability": 1,
+      "training_speed": "slow",
+      "handles_categorical": "encoded",
+      "needs_feature_scaling": false,
+      "robust_to_outliers": false,
+      "robust_to_imbalance": true,
+      "handles_multicollinearity": true,
+      "min_rows_recommended": 500,
+      "hyperparameter_sensitivity": "high",
+      "assumptions": [
+        "Additive correction of errors improves fit",
+        "Adequate data is available to tune hyperparameters"
+      ],
+      "use_when": [
+        "Maximum predictive accuracy is the goal",
+        "The dataset is large enough to support tuning",
+        "Complex feature interactions are expected"
+      ],
+      "avoid_when": [
+        "The dataset is very small",
+        "Interpretability or fast iteration is required"
+      ],
+      "preprocessing_hints": ["imputation", "encoding", "outlier_treatment"]
+    },
+    {
+      "id": "logistic_regression",
+      "name": "Logistic Regression",
+      "category": "classification",
+      "task_types": ["binary_classification", "multiclass_classification"],
+      "description": "A linear classifier that models class probabilities with the logistic sigmoid, fit by maximizing likelihood.",
+      "strengths": [
+        "Highly interpretable coefficients and odds ratios",
+        "Fast to train",
+        "Outputs well-calibrated probabilities",
+        "Works with small datasets"
+      ],
+      "weaknesses": [
+        "Limited to linear decision boundaries",
+        "Sensitive to outliers and correlated features",
+        "May underfit complex relationships"
+      ],
+      "interpretability": 5,
+      "training_speed": "fast",
+      "handles_categorical": "encoded",
+      "needs_feature_scaling": true,
+      "robust_to_outliers": false,
+      "robust_to_imbalance": true,
+      "handles_multicollinearity": false,
+      "min_rows_recommended": 50,
+      "hyperparameter_sensitivity": "low",
+      "assumptions": [
+        "Linear relationship between features and log-odds",
+        "Independent observations"
+      ],
+      "use_when": [
+        "Interpretability of the decision is paramount",
+        "A strong, fast binary or multiclass baseline is needed",
+        "Calibrated probabilities are required"
+      ],
+      "avoid_when": [
+        "Decision boundaries are highly non-linear",
+        "Features are strongly correlated or contain extreme outliers"
+      ],
+      "preprocessing_hints": ["imputation", "encoding", "scaling", "skew_transform", "outlier_treatment"]
+    },
+    {
+      "id": "decision_tree_classifier",
+      "name": "Decision Tree Classifier",
+      "category": "classification",
+      "task_types": ["binary_classification", "multiclass_classification"],
+      "description": "Classifies by learning a tree of if-then splits; each leaf holds the majority class of the training samples that reach it.",
+      "strengths": [
+        "Easy to visualize and explain",
+        "Handles non-linear decision boundaries",
+        "No feature scaling needed",
+        "Multiclass support is native"
+      ],
+      "weaknesses": [
+        "Prone to overfitting",
+        "Unstable to small data changes",
+        "Axis-aligned splits may miss diagonal boundaries"
+      ],
+      "interpretability": 4,
+      "training_speed": "fast",
+      "handles_categorical": "encoded",
+      "needs_feature_scaling": false,
+      "robust_to_outliers": true,
+      "robust_to_imbalance": false,
+      "handles_multicollinearity": true,
+      "min_rows_recommended": 100,
+      "hyperparameter_sensitivity": "medium",
+      "assumptions": [
+        "No strong distributional assumptions",
+        "Splits on single features are informative"
+      ],
+      "use_when": [
+        "A transparent decision process is required",
+        "Interpretable multiclass classification is needed"
+      ],
+      "avoid_when": [
+        "Classes are heavily imbalanced and accuracy on minorities matters",
+        "A single stable model is required"
+      ],
+      "preprocessing_hints": ["imputation", "encoding"]
+    },
+    {
+      "id": "random_forest_classifier",
+      "name": "Random Forest Classifier",
+      "category": "classification",
+      "task_types": ["binary_classification", "multiclass_classification"],
+      "description": "An ensemble of decision trees voting on the class; improves stability and accuracy over a single tree.",
+      "strengths": [
+        "Strong accuracy with minimal tuning",
+        "Robust to outliers and noise",
+        "Handles imbalanced data reasonably with class weights",
+        "Provides feature-importance estimates"
+      ],
+      "weaknesses": [
+        "Less interpretable than a single tree",
+        "Slower at prediction time with many trees",
+        "Probability estimates can be coarse"
+      ],
+      "interpretability": 2,
+      "training_speed": "medium",
+      "handles_categorical": "encoded",
+      "needs_feature_scaling": false,
+      "robust_to_outliers": true,
+      "robust_to_imbalance": true,
+      "handles_multicollinearity": true,
+      "min_rows_recommended": 200,
+      "hyperparameter_sensitivity": "medium",
+      "assumptions": [
+        "Ensemble voting reduces single-tree variance",
+        "No strong distributional assumptions"
+      ],
+      "use_when": [
+        "High accuracy on tabular data is the priority",
+        "The data contains outliers or mixed feature types"
+      ],
+      "avoid_when": [
+        "A fully explainable model is mandated",
+        "Real-time prediction latency is critical"
+      ],
+      "preprocessing_hints": ["imputation", "encoding", "imbalance_handling"]
+    },
+    {
+      "id": "gradient_boosting_classifier",
+      "name": "Gradient Boosting Classifier",
+      "category": "classification",
+      "task_types": ["binary_classification", "multiclass_classification"],
+      "description": "Sequentially builds trees that correct classification errors, yielding a powerful additive classifier.",
+      "strengths": [
+        "State-of-the-art accuracy on tabular classification",
+        "Captures complex feature interactions",
+        "Supports class weighting for imbalance"
+      ],
+      "weaknesses": [
+        "Sensitive to hyperparameters and learning rate",
+        "Slower to train",
+        "Least interpretable of common classifiers",
+        "Can overfit small or noisy data"
+      ],
+      "interpretability": 1,
+      "training_speed": "slow",
+      "handles_categorical": "encoded",
+      "needs_feature_scaling": false,
+      "robust_to_outliers": false,
+      "robust_to_imbalance": true,
+      "handles_multicollinearity": true,
+      "min_rows_recommended": 500,
+      "hyperparameter_sensitivity": "high",
+      "assumptions": [
+        "Additive correction of errors improves fit",
+        "Enough data exists to tune regularization"
+      ],
+      "use_when": [
+        "Maximum classification accuracy is the goal",
+        "The dataset is large and interactions are complex"
+      ],
+      "avoid_when": [
+        "The dataset is small",
+        "Interpretability or rapid iteration is required"
+      ],
+      "preprocessing_hints": ["imputation", "encoding", "outlier_treatment", "imbalance_handling"]
+    },
+    {
+      "id": "svm_classifier",
+      "name": "Support Vector Machine (SVM)",
+      "category": "classification",
+      "task_types": ["binary_classification", "multiclass_classification"],
+      "description": "Finds the maximum-margin hyperplane separating classes, using kernels for non-linear boundaries.",
+      "strengths": [
+        "Effective in high-dimensional spaces",
+        "Memory efficient: uses only support vectors",
+        "Kernel trick handles non-linear boundaries"
+      ],
+      "weaknesses": [
+        "Requires feature scaling",
+        "Slow to train on large datasets",
+        "Sensitive to hyperparameters and noise",
+        "Poor native probability estimates"
+      ],
+      "interpretability": 2,
+      "training_speed": "slow",
+      "handles_categorical": "encoded",
+      "needs_feature_scaling": true,
+      "robust_to_outliers": false,
+      "robust_to_imbalance": true,
+      "handles_multicollinearity": true,
+      "min_rows_recommended": 500,
+      "hyperparameter_sensitivity": "high",
+      "assumptions": [
+        "Classes are separable by a margin in some transformed space",
+        "Features are scaled to comparable ranges"
+      ],
+      "use_when": [
+        "The dataset is small to medium with many features",
+        "A clear margin of separation is expected"
+      ],
+      "avoid_when": [
+        "The dataset is very large",
+        "Interpretability is required",
+        "Features are unscaled"
+      ],
+      "preprocessing_hints": ["imputation", "encoding", "scaling", "outlier_treatment"]
+    },
+    {
+      "id": "knn_classifier",
+      "name": "k-Nearest Neighbors",
+      "category": "classification",
+      "task_types": ["binary_classification", "multiclass_classification"],
+      "description": "Classifies a sample by the majority class among its k closest training samples in feature space.",
+      "strengths": [
+        "Simple, intuitive decision rule",
+        "No training phase: instant fit",
+        "Naturally multiclass"
+      ],
+      "weaknesses": [
+        "Slow prediction on large datasets",
+        "Sensitive to feature scaling and irrelevant features",
+        "Struggles with high dimensionality",
+        "Sensitive to class imbalance"
+      ],
+      "interpretability": 3,
+      "training_speed": "fast",
+      "handles_categorical": "encoded",
+      "needs_feature_scaling": true,
+      "robust_to_outliers": false,
+      "robust_to_imbalance": false,
+      "handles_multicollinearity": false,
+      "min_rows_recommended": 200,
+      "hyperparameter_sensitivity": "medium",
+      "assumptions": [
+        "Similar samples are close in feature space",
+        "All features are relevant and scaled"
+      ],
+      "use_when": [
+        "A simple, instance-based baseline is wanted",
+        "The dataset is small with well-separated classes"
+      ],
+      "avoid_when": [
+        "The dataset is large or high-dimensional",
+        "Features are unscaled or imbalanced"
+      ],
+      "preprocessing_hints": ["imputation", "encoding", "scaling", "imbalance_handling"]
+    },
+    {
+      "id": "naive_bayes",
+      "name": "Naive Bayes",
+      "category": "classification",
+      "task_types": ["binary_classification", "multiclass_classification"],
+      "description": "Probabilistic classifier applying Bayes' theorem with a strong independence assumption between features.",
+      "strengths": [
+        "Extremely fast to train and predict",
+        "Works well with small data and many features",
+        "Strong for text-like high-dimensional data",
+        "Naturally multiclass"
+      ],
+      "weaknesses": [
+        "Independence assumption rarely holds",
+        "Probability estimates can be poorly calibrated",
+        "Sensitive to correlated features"
+      ],
+      "interpretability": 4,
+      "training_speed": "fast",
+      "handles_categorical": "native",
+      "needs_feature_scaling": false,
+      "robust_to_outliers": true,
+      "robust_to_imbalance": true,
+      "handles_multicollinearity": false,
+      "min_rows_recommended": 50,
+      "hyperparameter_sensitivity": "low",
+      "assumptions": [
+        "Features are conditionally independent given the class",
+        "Features contribute equally"
+      ],
+      "use_when": [
+        "A very fast baseline is needed",
+        "The feature space is large relative to samples",
+        "Text or categorical-heavy data"
+      ],
+      "avoid_when": [
+        "Features are strongly correlated",
+        "Calibrated probabilities matter"
+      ],
+      "preprocessing_hints": ["imputation", "encoding"]
+    },
+    {
+      "id": "mlp_classifier",
+      "name": "Neural Network (MLP)",
+      "category": "classification",
+      "task_types": ["binary_classification", "multiclass_classification"],
+      "description": "A feed-forward artificial neural network with one or more hidden layers learning non-linear feature combinations.",
+      "strengths": [
+        "Universal function approximator",
+        "Captures very complex non-linear patterns",
+        "Scales well with large datasets"
+      ],
+      "weaknesses": [
+        "Needs substantial data and feature scaling",
+        "Many hyperparameters and slow training",
+        "Black-box: hard to interpret",
+        "Sensitive to imbalance and local minima"
+      ],
+      "interpretability": 1,
+      "training_speed": "slow",
+      "handles_categorical": "encoded",
+      "needs_feature_scaling": true,
+      "robust_to_outliers": false,
+      "robust_to_imbalance": false,
+      "handles_multicollinearity": true,
+      "min_rows_recommended": 1000,
+      "hyperparameter_sensitivity": "high",
+      "assumptions": [
+        "Enough data to learn non-linear structure",
+        "Features are scaled"
+      ],
+      "use_when": [
+        "The dataset is large with complex patterns",
+        "Raw predictive performance outweighs interpretability"
+      ],
+      "avoid_when": [
+        "The dataset is small or tabular with mixed types",
+        "Explainability is required"
+      ],
+      "preprocessing_hints": ["imputation", "encoding", "scaling", "outlier_treatment", "imbalance_handling"]
+    },
+    {
+      "id": "kmeans",
+      "name": "k-Means Clustering",
+      "category": "clustering",
+      "task_types": ["clustering"],
+      "description": "Partitions samples into k clusters by iteratively assigning points to the nearest centroid and updating centroids.",
+      "strengths": [
+        "Simple and fast on medium datasets",
+        "Easy to interpret cluster centers",
+        "Scales reasonably with samples"
+      ],
+      "weaknesses": [
+        "Requires choosing k in advance",
+        "Sensitive to initial centroids and outliers",
+        "Assumes spherical, similar-sized clusters",
+        "Needs feature scaling"
+      ],
+      "interpretability": 3,
+      "training_speed": "fast",
+      "handles_categorical": "encoded",
+      "needs_feature_scaling": true,
+      "robust_to_outliers": false,
+      "robust_to_imbalance": true,
+      "handles_multicollinearity": false,
+      "min_rows_recommended": 100,
+      "hyperparameter_sensitivity": "medium",
+      "assumptions": [
+        "Clusters are roughly spherical and equally sized",
+        "Features are scaled"
+      ],
+      "use_when": [
+        "Segmenting customers or records into groups",
+        "A fast, interpretable partitioning is needed"
+      ],
+      "avoid_when": [
+        "Clusters have irregular shapes or very different sizes",
+        "The number of groups is unknown and must be discovered"
+      ],
+      "preprocessing_hints": ["imputation", "encoding", "scaling", "outlier_treatment"]
+    },
+    {
+      "id": "dbscan",
+      "name": "DBSCAN",
+      "category": "clustering",
+      "task_types": ["clustering"],
+      "description": "Density-based clustering that groups closely packed points and labels sparse points as noise, discovering clusters of arbitrary shape.",
+      "strengths": [
+        "Finds arbitrarily shaped clusters",
+        "Does not require specifying the number of clusters",
+        "Explicitly identifies noise/outliers"
+      ],
+      "weaknesses": [
+        "Sensitive to the eps and min_samples parameters",
+        "Struggles with varying density",
+        "Needs feature scaling",
+        "Slow on very large datasets"
+      ],
+      "interpretability": 2,
+      "training_speed": "medium",
+      "handles_categorical": "encoded",
+      "needs_feature_scaling": true,
+      "robust_to_outliers": true,
+      "robust_to_imbalance": true,
+      "handles_multicollinearity": false,
+      "min_rows_recommended": 200,
+      "hyperparameter_sensitivity": "high",
+      "assumptions": [
+        "Clusters are dense regions separated by sparse regions",
+        "Density is roughly uniform within clusters"
+      ],
+      "use_when": [
+        "Cluster shapes are unknown or non-spherical",
+        "Outlier detection alongside clustering is useful"
+      ],
+      "avoid_when": [
+        "Cluster densities vary widely",
+        "A quick, robust default with few parameters is needed"
+      ],
+      "preprocessing_hints": ["imputation", "encoding", "scaling"]
+    },
+    {
+      "id": "hierarchical_clustering",
+      "name": "Hierarchical Clustering",
+      "category": "clustering",
+      "task_types": ["clustering"],
+      "description": "Builds a dendrogram of nested clusters by recursively merging (agglomerative) the closest pairs of points or clusters.",
+      "strengths": [
+        "Produces an interpretable dendrogram",
+        "No need to pre-specify the number of clusters",
+        "Reveals structure at multiple scales"
+      ],
+      "weaknesses": [
+        "Slow: quadratic memory/time on large datasets",
+        "Sensitive to noise and scaling",
+        "Irreversible merge decisions"
+      ],
+      "interpretability": 4,
+      "training_speed": "slow",
+      "handles_categorical": "encoded",
+      "needs_feature_scaling": true,
+      "robust_to_outliers": false,
+      "robust_to_imbalance": true,
+      "handles_multicollinearity": false,
+      "min_rows_recommended": 100,
+      "hyperparameter_sensitivity": "medium",
+      "assumptions": [
+        "A meaningful distance metric exists between samples",
+        "Features are scaled"
+      ],
+      "use_when": [
+        "The dataset is small and an interpretable hierarchy is desired",
+        "Exploring cluster structure without fixing k"
+      ],
+      "avoid_when": [
+        "The dataset is large",
+        "Noise or outliers are prevalent"
+      ],
+      "preprocessing_hints": ["imputation", "encoding", "scaling", "outlier_treatment"]
+    },
+    {
+      "id": "pca",
+      "name": "Principal Component Analysis (PCA)",
+      "category": "dimensionality_reduction",
+      "task_types": ["dimensionality_reduction", "visualization"],
+      "description": "An orthogonal linear transformation projecting correlated features onto a smaller set of uncorrelated principal components ranked by variance.",
+      "strengths": [
+        "Removes multicollinearity and reduces noise",
+        "Speeds up downstream training",
+        "Components are ordered by explained variance"
+      ],
+      "weaknesses": [
+        "Components are less interpretable than raw features",
+        "Captures only linear structure",
+        "Requires feature scaling",
+        "Can discard weak but predictive signals"
+      ],
+      "interpretability": 2,
+      "training_speed": "fast",
+      "handles_categorical": "encoded",
+      "needs_feature_scaling": true,
+      "robust_to_outliers": false,
+      "robust_to_imbalance": true,
+      "handles_multicollinearity": true,
+      "min_rows_recommended": 100,
+      "hyperparameter_sensitivity": "low",
+      "assumptions": [
+        "Linear correlations capture the important structure",
+        "Features are standardized"
+      ],
+      "use_when": [
+        "Many correlated numerical features slow training",
+        "Data needs visualization in 2-3 dimensions"
+      ],
+      "avoid_when": [
+        "Interpretability of individual features is required",
+        "Relationships are strongly non-linear"
+      ],
+      "preprocessing_hints": ["imputation", "scaling", "outlier_treatment"]
+    },
+    {
+      "id": "isolation_forest",
+      "name": "Isolation Forest",
+      "category": "anomaly_detection",
+      "task_types": ["anomaly_detection"],
+      "description": "Detects anomalies by randomly partitioning the data; points isolated with few splits are flagged as outliers.",
+      "strengths": [
+        "No labels needed: unsupervised",
+        "Fast and scales well with data size",
+        "Works well on high-dimensional tabular data"
+      ],
+      "weaknesses": [
+        "Contamination rate must be estimated",
+        "Less effective on very dense or very small datasets",
+        "Random splits add variability"
+      ],
+      "interpretability": 2,
+      "training_speed": "fast",
+      "handles_categorical": "encoded",
+      "needs_feature_scaling": false,
+      "robust_to_outliers": true,
+      "robust_to_imbalance": true,
+      "handles_multicollinearity": true,
+      "min_rows_recommended": 200,
+      "hyperparameter_sensitivity": "medium",
+      "assumptions": [
+        "Anomalies are few and isolated, so they split off quickly"
+      ],
+      "use_when": [
+        "Fraud or anomaly detection without labels",
+        "Flagging unusual records before modeling"
+      ],
+      "avoid_when": [
+        "The dataset is tiny",
+        "Anomalies form dense clusters"
+      ],
+      "preprocessing_hints": ["imputation", "encoding"]
+    },
+    {
+      "id": "arima",
+      "name": "ARIMA",
+      "category": "time_series",
+      "task_types": ["time_series_forecasting"],
+      "description": "AutoRegressive Integrated Moving Average: a classical univariate forecasting model combining autoregression, differencing, and a moving-average term.",
+      "strengths": [
+        "Strong, interpretable baseline for univariate series",
+        "Well-understood statistical foundations",
+        "Requires little data compared to deep models"
+      ],
+      "weaknesses": [
+        "Only handles univariate series directly",
+        "Assumes stationarity after differencing",
+        "Poor with complex seasonal or multivariate patterns",
+        "Parameter selection (p,d,q) is non-trivial"
+      ],
+      "interpretability": 4,
+      "training_speed": "fast",
+      "handles_categorical": "no",
+      "needs_feature_scaling": false,
+      "robust_to_outliers": false,
+      "robust_to_imbalance": true,
+      "handles_multicollinearity": true,
+      "min_rows_recommended": 100,
+      "hyperparameter_sensitivity": "high",
+      "assumptions": [
+        "The series is stationary after differencing",
+        "A single time index drives the forecast"
+      ],
+      "use_when": [
+        "Forecasting a single metric over time",
+        "An interpretable statistical forecast baseline is needed"
+      ],
+      "avoid_when": [
+        "Multiple interacting time series are present",
+        "Strong, complex seasonality exists"
+      ],
+      "preprocessing_hints": ["missing_time_index_handling"]
+    }
+  ]
+}

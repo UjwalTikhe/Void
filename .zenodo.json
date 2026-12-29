@@ -1,0 +1,31 @@
+{
+  "title": "VOID: A Framework for Fusing Data Rules into RAG and Checking Claims (Code and Pilot Artifacts)",
+  "upload_type": "software",
+  "description": "Source code for VOID (post-reranking Open Knowledge Format v0.2 rule fusion under Kleene three-valued logic and deterministic claim verification), the DataMentor AI evaluation testbed (FastAPI backend, React frontend, PyQt6 desktop app), and reproducible 504-run pilot benchmark artifacts.",
+  "creators": [
+    {
+      "name": "Tikhe, Ujwal",
+      "affiliation": "MVPS's KBTCOE/ Department of Computer, Nashik, India"
+    },
+    {
+      "name": "Patade, Prathamesh",
+      "affiliation": "MVPS's KBTCOE/ Department of Computer, Nashik, India"
+    },
+    {
+      "name": "Patil, Pranav",
+      "affiliation": "MVPS's KBTCOE/ Department of Computer, Nashik, India"
+    }
+  ],
+  "license": "mit",
+  "keywords": [
+    "RAG",
+    "tabular machine learning",
+    "three-valued logic",
+    "Open Knowledge Format",
+    "claim verification",
+    "pre-modeling ML assistant",
+    "reproducible research"
+  ],
+  "version": "1.0.0-pilot",
+  "access_right": "open"
+}

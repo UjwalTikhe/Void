@@ -1,0 +1,136 @@
+{
+  "archetypes": [
+    {
+      "id": "customer_churn",
+      "name": "Customer Churn Prediction",
+      "domain": "marketing",
+      "problem_type": "binary_classification",
+      "description": "Predicting whether a customer will stop using a service...",
+      "typical_features": ["tenure", "monthly_charges", "contract_type", "payment_method"],
+      "common_challenges": ["class imbalance", "feature leakage from cancellation dates"],
+      "recommended_approaches": ["Logistic Regression for interpretability", "Gradient Boosting for accuracy"],
+      "preprocessing_notes": "Handle class imbalance with SMOTE or class weights. Watch for temporal leakage.",
+      "evaluation_notes": "Use precision-recall curves due to imbalance. F1-score is more informative than accuracy."
+    },
+    {
+      "id": "house_price",
+      "name": "House Price Prediction",
+      "domain": "real_estate",
+      "problem_type": "regression",
+      "description": "Predicting the sale price of a property based on its characteristics.",
+      "typical_features": ["square_footage", "number_of_bedrooms", "location", "year_built"],
+      "common_challenges": ["outliers in price", "many categorical variables with high cardinality"],
+      "recommended_approaches": ["Random Forest", "XGBoost", "Linear Regression as baseline"],
+      "preprocessing_notes": "Log-transform the target variable if right-skewed. Use target encoding for high cardinality categoricals.",
+      "evaluation_notes": "RMSE or MAE on log scale is often preferred."
+    },
+    {
+      "id": "fraud_detection",
+      "name": "Fraud Detection",
+      "domain": "finance",
+      "problem_type": "binary_classification",
+      "description": "Identifying fraudulent transactions among legitimate ones.",
+      "typical_features": ["transaction_amount", "time", "location", "device_id"],
+      "common_challenges": ["extreme class imbalance", "concept drift as fraudsters adapt"],
+      "recommended_approaches": ["Isolation Forest", "XGBoost with scale_pos_weight", "Autoencoders"],
+      "preprocessing_notes": "Highly unbalanced so SMOTE may overfit. Rely on anomaly detection techniques or heavy penalization.",
+      "evaluation_notes": "Precision-Recall AUC is critical. False positives cost customer trust, false negatives cost money."
+    },
+    {
+      "id": "customer_segmentation",
+      "name": "Customer Segmentation",
+      "domain": "marketing",
+      "problem_type": "clustering",
+      "description": "Grouping customers into distinct segments based on behavior.",
+      "typical_features": ["recency", "frequency", "monetary_value", "demographics"],
+      "common_challenges": ["determining the right number of clusters", "interpreting cluster meaning"],
+      "recommended_approaches": ["K-Means", "DBSCAN", "Hierarchical Clustering"],
+      "preprocessing_notes": "Standardize all numerical features (z-score) so distance metrics work correctly.",
+      "evaluation_notes": "Silhouette score and elbow method, followed by business validation."
+    },
+    {
+      "id": "sentiment_analysis",
+      "name": "Sentiment Analysis",
+      "domain": "nlp",
+      "problem_type": "multiclass_classification",
+      "description": "Determining the sentiment (positive, negative, neutral) of a text.",
+      "typical_features": ["text_content", "review_length", "word_counts"],
+      "common_challenges": ["sarcasm", "negation", "domain-specific terminology"],
+      "recommended_approaches": ["TF-IDF with Naive Bayes", "BERT or RoBERTa fine-tuning", "LSTM"],
+      "preprocessing_notes": "Text cleaning (lowercasing, punctuation removal), stop word removal, and tokenization/lemmatization.",
+      "evaluation_notes": "Macro F1-score to treat all sentiment classes equally."
+    },
+    {
+      "id": "sales_forecasting",
+      "name": "Sales Forecasting",
+      "domain": "retail",
+      "problem_type": "time_series",
+      "description": "Predicting future sales volumes based on historical data.",
+      "typical_features": ["historical_sales", "date", "holiday_flags", "promotions"],
+      "common_challenges": ["seasonality", "trend shifts", "external factors like weather"],
+      "recommended_approaches": ["ARIMA/SARIMA", "Prophet", "LightGBM with lag features"],
+      "preprocessing_notes": "Create lag features and rolling window statistics. Ensure data is stationary for ARIMA.",
+      "evaluation_notes": "MAPE (Mean Absolute Percentage Error) or WMAPE."
+    },
+    {
+      "id": "medical_diagnosis",
+      "name": "Medical Diagnosis",
+      "domain": "healthcare",
+      "problem_type": "binary_classification",
+      "description": "Predicting the presence or absence of a disease.",
+      "typical_features": ["age", "blood_pressure", "bmi", "lab_test_results"],
+      "common_challenges": ["missing data in medical records", "need for high interpretability"],
+      "recommended_approaches": ["Logistic Regression", "Decision Trees", "Explainable Boosting Machines"],
+      "preprocessing_notes": "Careful handling of missing values (e.g., clinical imputation). DO NOT drop missing at random.",
+      "evaluation_notes": "High recall (sensitivity) is often crucial to avoid missing a diagnosis."
+    },
+    {
+      "id": "credit_scoring",
+      "name": "Credit Scoring",
+      "domain": "finance",
+      "problem_type": "binary_classification",
+      "description": "Assessing the likelihood that a borrower will default on a loan.",
+      "typical_features": ["income", "credit_history_length", "debt_to_income_ratio", "number_of_open_accounts"],
+      "common_challenges": ["strict regulatory requirements for explainability", "bias/fairness concerns"],
+      "recommended_approaches": ["Logistic Regression", "Scorecards", "LightGBM with SHAP values"],
+      "preprocessing_notes": "Binning continuous variables (Weight of Evidence) is common for scorecards.",
+      "evaluation_notes": "Gini coefficient, ROC-AUC, and Kolmogorov-Smirnov (KS) statistic."
+    },
+    {
+      "id": "product_recommendation",
+      "name": "Product Recommendation",
+      "domain": "e_commerce",
+      "problem_type": "collaborative_filtering",
+      "description": "Recommending products to users based on past interactions.",
+      "typical_features": ["user_id", "item_id", "rating", "timestamp"],
+      "common_challenges": ["cold start problem for new users/items", "extreme sparsity of the user-item matrix"],
+      "recommended_approaches": ["Matrix Factorization (ALS)", "Neural Collaborative Filtering", "Content-Based Filtering"],
+      "preprocessing_notes": "Normalize ratings or use implicit feedback (clicks, purchases) if explicit ratings are sparse.",
+      "evaluation_notes": "NDCG, Precision@K, and Recall@K."
+    },
+    {
+      "id": "image_classification",
+      "name": "Image Classification",
+      "domain": "computer_vision",
+      "problem_type": "multiclass_classification",
+      "description": "Categorizing images into one of several predefined classes.",
+      "typical_features": ["pixel_values", "image_metadata"],
+      "common_challenges": ["high dimensionality", "need for large amounts of labeled data", "variation in lighting/angle"],
+      "recommended_approaches": ["Convolutional Neural Networks (CNNs)", "ResNet", "Vision Transformers (ViT)"],
+      "preprocessing_notes": "Image resizing, normalization (scaling pixels to [0,1] or [-1,1]), and data augmentation (rotations, flips).",
+      "evaluation_notes": "Accuracy, Top-5 Accuracy, and confusion matrix analysis."
+    },
+    {
+      "id": "employee_attrition",
+      "name": "Employee Attrition",
+      "domain": "hr",
+      "problem_type": "binary_classification",
+      "description": "Predicting whether an employee will leave the company.",
+      "typical_features": ["job_satisfaction", "years_at_company", "salary", "distance_from_home"],
+      "common_challenges": ["small datasets", "subjective/survey-based features", "class imbalance"],
+      "recommended_approaches": ["Random Forest", "Logistic Regression", "Survival Analysis"],
+      "preprocessing_notes": "Ordinal encoding for survey responses (e.g., 'Low' to 'High' mapped to 1-4).",
+      "evaluation_notes": "F1-score and feature importance are key for actionable HR insights."
+    }
+  ]
+}

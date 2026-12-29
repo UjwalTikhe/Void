@@ -1,0 +1,16 @@
+# DataMentor AI — Desktop Application (PyQt6 + GenData Studio) Dependencies
+# Install with: pip install -r requirements.txt
+# (Also defined in pyproject.toml)
+
+PyQt6>=6.6.0
+openpyxl>=3.1.0
+requests>=2.31.0
+pandas>=2.0.0
+numpy>=1.24.0
+xlrd>=2.0.0
+pyinstaller>=6.0.0
+
+# Dev / Testing
+pytest>=7.4.0
+pytest-qt>=4.2.0
+ruff>=0.1.0

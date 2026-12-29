@@ -1,0 +1,78 @@
+{
+  "captured_at": "2026-12-27T03:21:00+05:30",
+  "git_commit_before_study": "ed5c729bc713400d0c6e711b0c36e829c1e07ae1",
+  "os": "Windows-11-10.0.26300-SP0",
+  "hardware": {
+    "cpu": "Intel(R) Core(TM) Ultra 9 285H",
+    "logical_processors": 16,
+    "ram_bytes": 33820106752,
+    "ram_gib": 31.5,
+    "gpu": "Intel(R) Arc(TM) 140T GPU (16GB)"
+  },
+  "runtimes": {
+    "backend_python": "3.14.5 (tags/v3.14.5:5607950, May 10 2026, 10:43:50) [MSC v.1944 64 bit (AMD64)]",
+    "node": "v25.9.0",
+    "npm": "11.21.0",
+    "docker_daemon_running": false
+  },
+  "backend_packages": {
+    "fastapi": "0.141.1",
+    "pydantic": "2.13.5",
+    "motor": "3.7.1",
+    "pandas": "3.0.6",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "duckdb": "2.0.0",
+    "httpx": "0.28.1",
+    "qdrant-client": "1.19.1",
+    "sentence-transformers": null,
+    "torch": null,
+    "faiss-cpu": null,
+    "openai": "3.27.0",
+    "google-generativeai": "0.8.6",
+    "pytest": "9.1.1",
+    "mongomock-motor": "0.0.36"
+  },
+  "ollama_models_installed": [
+    {
+      "name": "llama3.2:latest",
+      "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+      "parameter_size": "3.2B",
+      "quantization_level": "Q4_K_M",
+      "family": "llama",
+      "size_bytes": 2019393189,
+      "context_length": 131072
+    },
+    {
+      "name": "qwen2.5-coder-14b-abliterated:latest",
+      "digest": "87cc6708a559d5eca79c84c0b3cdb721b24205ce7d09c68ca4eab3af64b90ca0",
+      "parameter_size": "14.8B",
+      "quantization_level": "Q4_K_M",
+      "family": "qwen2",
+      "size_bytes": 8988111711,
+      "context_length": 32768
+    }
+  ],
+  "missing_vs_pdf_protocol": [
+    "sentence-transformers (all-MiniLM-L6-v2) not installed in backend/.venv",
+    "torch not installed in backend/.venv",
+    "faiss-cpu not installed in backend/.venv",
+    "qwen2.5:7b not pulled in Ollama",
+    "Cloud LLM API key (LLM_API_KEY) blank in backend/.env",
+    "Qdrant server not running (Docker daemon stopped); InMemoryVectorStore used",
+    "Referenced PDFs guidelines/ml_architecture_guide.pdf, guidelines/data_cleaning_guide.pdf, guidelines/imbalanced_learning_manual.pdf do not exist in repository"
+  ],
+  "engineering_benchmark_100k_x_20_NOT_RAG_EVIDENCE": {
+    "label": "SEPARATE_ENGINEERING_BENCHMARK_NOT_RAG_PAPER_EVIDENCE",
+    "script": "reproduce_100k_profiling_benchmark.py",
+    "seed": 42,
+    "shape": [100000, 20],
+    "backend_profiling_service_seconds": 2.134,
+    "desktop_workspace_store_seconds": 42.959,
+    "raw_logs": [
+      "raw_logs/eng_bench_backend_100k_20c.log",
+      "raw_logs/eng_bench_desktop_100k_20c.log"
+    ]
+  }
+}

@@ -1,0 +1,38 @@
+# DataMentor AI — Backend Dependencies
+# Install with: pip install -r requirements.txt
+# (Also defined in pyproject.toml)
+
+fastapi
+uvicorn[standard]
+pydantic[email]
+pydantic-settings
+motor
+celery[redis]
+redis
+pwdlib[bcrypt]
+PyJWT
+python-multipart
+pandas
+numpy
+scipy
+openpyxl
+pyarrow
+xlrd>=2.0.0
+scikit-learn
+duckdb>=1.0.0
+chardet
+aiofiles
+httpx
+cryptography
+structlog
+sentence-transformers>=3.0.0
+qdrant-client>=1.10.0
+faiss-cpu>=1.8.0
+openai>=1.30.0
+google-generativeai>=0.7.0
+
+# Dev / Testing
+pytest
+pytest-asyncio
+mongomock-motor
+ruff

@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+title: "VOID: Why Does AI Miss Clear Warnings? A Framework for Fusing Data Rules into RAG and Checking Claims"
+message: "If you use VOID, the DataMentor AI testbed, or the pilot benchmark artifacts in your research, please cite this software."
+type: software
+authors:
+  - family-names: Tikhe
+    given-names: Ujwal
+    affiliation: "MVPS's KBTCOE/ Department of Computer, Nashik, India"
+  - family-names: Patade
+    given-names: Prathamesh
+    affiliation: "MVPS's KBTCOE/ Department of Computer, Nashik, India"
+  - family-names: Patil
+    given-names: Pranav
+    affiliation: "MVPS's KBTCOE/ Department of Computer, Nashik, India"
+repository-code: "https://github.com/UjwalTikhe/VOID"
+license: MIT
+version: "1.0.0-pilot"
+date-released: "2026-12-29"
+keywords:
+  - retrieval-augmented generation
+  - tabular machine learning
+  - three-valued logic
+  - open knowledge format
+  - claim verification
+  - hallucination evaluation
+  - reproducible benchmark
