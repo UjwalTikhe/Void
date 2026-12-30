@@ -7,6 +7,8 @@
 
 **DataMentor AI** (`backend/`, `frontend/`, `desktop/`) is the evaluation testbed implementing VOID.
 
+**Live Demo (Web UI):** [https://datamentor-ai-gray.vercel.app](https://datamentor-ai-gray.vercel.app)
+
 ---
 
 ## Repository Layout
