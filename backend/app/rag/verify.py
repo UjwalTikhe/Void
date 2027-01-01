@@ -400,7 +400,7 @@ _GENERATED_FILE = re.compile(
 )
 _SAVED_ROWS = re.compile(r"\b(saved|exported|wrote)\s+(\d+)\s+rows?\b", re.IGNORECASE)
 # The whole export claim, so a column count is only ever touched where the reader
-# is being told what the file holds — never in advice like "drop these 3 columns".
+# is being told what the file holds - never in advice like "drop these 3 columns".
 _SAVED_SHAPE = re.compile(
     r"\b(saved|exported|wrote)\s+(\d+)\s+rows?\s+and\s+(\d+)\s+columns?\b", re.IGNORECASE
 )
@@ -453,9 +453,7 @@ def correct_artifact_claims(
     return text, corrected
 
 
-# ---------------------------------------------------------------------------
 # Structured 4-label claim verification (Phase 3 pilot study extension)
-# ---------------------------------------------------------------------------
 
 _WORDS_UNITS = {
     "zero": 0, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5,
@@ -1167,9 +1165,7 @@ def verify_claims(
     return DetailedVerification(verdicts=tuple(verdicts), legacy=legacy)
 
 
-# ---------------------------------------------------------------------------
 # VOID v2 Verifier (Proposition 3 stratified tolerances + pilot FP fixes)
-# ---------------------------------------------------------------------------
 
 _V2_SCORE = re.compile(
     r"\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+\.\d+\s*(?:%|percent)?|\d+\s*(?:%|percent)",

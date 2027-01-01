@@ -19,7 +19,7 @@ from enum import Enum
 from typing import Optional
 
 
-# ── ML Task Taxonomy ─────────────────────────────────────────────────────────
+# ML Task Taxonomy
 
 class MLTask(str, Enum):
     REGRESSION = "regression"
@@ -59,7 +59,7 @@ class GenerationIntent:
         )
 
 
-# ── Pre-Compiled Patterns (built once at module load) ────────────────────────
+# Pre-Compiled Patterns (built once at module load)
 
 def _compile_patterns(keyword_list: list[str]) -> re.Pattern:
     """Build a single compiled regex that matches any keyword."""
@@ -203,7 +203,7 @@ _DOMAIN_COMPILED: list[tuple[Domain, re.Pattern]] = [
 ]
 
 
-# ── Row-Count Extractor ─────────────────────────────────────────────────────
+# Row-Count Extractor
 
 _ROW_PATTERN = re.compile(
     r'(\d+)\s*(?:rows?|samples?|records?|entries|data\s*points?|observations?)',
@@ -229,7 +229,7 @@ def _extract_row_count(text: str, task: MLTask) -> int:
     return _DEFAULT_ROWS_PER_TASK.get(task, 40)
 
 
-# ── Modifier Extractor ───────────────────────────────────────────────────────
+# Modifier Extractor
 
 _MODIFIER_PATTERNS: dict[str, re.Pattern] = {
     "noisy": re.compile(r'nois[ey]|with noise|add noise', re.I),
@@ -243,7 +243,7 @@ def _extract_modifiers(text: str) -> dict:
     return {flag: True for flag, pat in _MODIFIER_PATTERNS.items() if pat.search(text)}
 
 
-# ── Core Parser ──────────────────────────────────────────────────────────────
+# Core Parser
 
 class IntentParser:
     """Stateless high-speed parser.  ``parse(prompt)`` → ``GenerationIntent``."""

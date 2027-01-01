@@ -1,65 +1,55 @@
-# VOID — Fusing Data Rules into RAG & Checking Claims
+# VOID
 
-**VOID** is a research framework for **pre-modeling machine learning assistants**—where no estimator has been trained or evaluated yet ($\mathcal{A} = \emptyset$). It pairs:
+VOID is a framework for pre-modeling ML assistants (before any model is trained or scored). It combines two pieces:
 
-1. **Active Rule Fusion (`backend/app/rag/okf_engine.py`):** post-reranking Open Knowledge Format (OKF v0.2) exception expansion using strong Kleene three-valued logic (`true` / `false` / `unknown`).
-2. **Deterministic Claim Checking (`backend/app/rag/verify.py`):** four-label provenance verification (`supported` / `unsupported` / `contradicted` / `unresolved`) with optional bounded repair and sentence trimming.
+- Post-reranking rule expansion (`backend/app/rag/okf_engine.py`) using Open Knowledge Format (OKF v0.2) rules evaluated with strong Kleene three-valued logic (`true`, `false`, `unknown`).
+- Deterministic claim checking (`backend/app/rag/verify.py`) that labels statements as `supported`, `unsupported`, `contradicted`, or `unresolved`, with optional single-pass repair and sentence trimming.
 
-**DataMentor AI** (`backend/`, `frontend/`, `desktop/`) is the evaluation testbed implementing VOID.
+The DataMentor AI app (`backend/`, `frontend/`, `desktop/`) serves as the testbed for running and evaluating the framework.
 
-**Live Demo (Web UI):** [https://datamentor-ai-gray.vercel.app](https://datamentor-ai-gray.vercel.app)
+Live demo (web UI): [https://datamentor-ai-gray.vercel.app](https://datamentor-ai-gray.vercel.app)
 
----
+## Layout
 
-## Repository Layout
+- `backend/` - FastAPI server, dataset profiling, hybrid RAG, OKF rule engine, claim verifier, and pytest suite.
+- `frontend/` - React + TypeScript web client.
+- `desktop/` - PyQt6 desktop client.
+- `datasets/synthetic/` - Sample CSV datasets for local development.
+- `scripts/` - Synthetic data generation, training-set builder, and logo asset script.
+- `study/` - Frozen v1 pilot protocol (`protocol/`), 504-run outputs and summaries (`results/`), and runner/analysis scripts (`scripts/`).
+- `CITATION.cff`, `.zenodo.json` - Citation metadata for the Zenodo archive.
 
-| Path | Contents |
-| :--- | :--- |
-| `backend/` | FastAPI service, dataset profiling, OKF rule engine, hybrid RAG, deterministic claim verifier, and `pytest` suite (`585` tests passing post-QA). |
-| `frontend/` | React + TypeScript web interface. |
-| `desktop/` | PyQt6 desktop application. |
-| `datasets/synthetic/` | Synthetic sample datasets used for local development. |
-| `scripts/`, `tools/` | Synthetic data generator, dataset builder, and asset utilities. |
-| `study/protocol/` | Frozen SHA-256 pilot protocol and config (`v1` pilot). |
-| `study/results/` | Raw `504`-record JSONL outputs, computed metrics, tables, and test logs. |
-| `study/scripts/` | Pilot runner, metric computation, and figure scripts. |
-| `study/audit_evidence/` | Standalone profiling logs and benchmark audit evidence. |
-| `CITATION.cff`, `.zenodo.json` | Zenodo DOI citation metadata. |
+## Running locally
 
----
+Backend tests (point pytest at `tests` so `smoke_test.py` isn't collected):
 
-## Quick Start
-
-### 1. Run Backend Tests
 ```powershell
 cd backend
 python -m pip install -r requirements.txt
-pytest
+pytest tests
 ```
 
-### 2. Run the Full App (Backend + Frontend)
-Copy `.env.example` to `.env` (Ollama is default and requires no API key; `openai` and `gemini` are also supported in `backend/app/llm/factory.py`), then:
+Full stack (copy `.env.example` to `.env` first; Ollama is the default backend, with optional `openai` and `gemini` providers in `backend/app/llm/factory.py`):
+
 ```powershell
 .\start_dev.ps1
 ```
-To launch the desktop app instead:
+
+Desktop client only:
+
 ```powershell
 .\run_desktop.ps1
 ```
 
-### 3. Reproduce Pilot Metrics & Figures (No LLM Rerun Needed)
-See `study/REPRODUCE_COMMANDS.md` for exact commands and frozen SHA-256 hashes.
+Pilot reproduction steps are in [study/README.md](study/README.md).
 
----
+## Pilot summary
 
-## Completed Pilot Summary (Scope & Caveats)
+The completed v1 pilot covers 504 runs across 6 held-out datasets (3 scikit-learn tables and 3 synthetic stress tests), 36 questions, 7 setups (including matched controls), and 2 seeds on local Llama 3.2 3.2B (`Q4_K_M`) with BM25 + 384-feature hashing retrieval.
 
-- **Scale:** `504` completed runs (`6` held-out datasets: `3` real `scikit-learn` + `3` synthetic stress tests, `36` questions, `7` setups including matched-information controls, `2` seeds) on local Llama 3.2 (`3.2B`, `Q4_K_M`) with Okapi BM25 + `384`-feature hashing fallback.
-- **Exception Recall:** `Raw Rules` fetched a rule chunk on `72.2%` of calls yet scored `28.3%` answer-level recall; `Fusion RAG` (RAG + OKF) raised trigger recall `0% → 95.7%` and answer recall `30.4% → 73.9%` (`Holm p < 0.001`).
-- **Claim Checking:** Eliminated flagged unsupported numbers (`0/111` vs. `14/101`), **however** automated score-flag reduction was **not statistically significant** (`2/12 → 0/12`, `Holm p = 0.186`), single-team audit found only `4` genuine errors among `27` flagged drafts (`20` clear false alarms), and unselective repair raised median latency `1.90×` (`+95.0%` tokens, `17/72` trims).
+- Raw rule retrieval pulled a rule chunk on 72.2% of calls but only reached 28.3% answer-level exception recall. Active rule fusion raised trigger recall from 0% to 95.7% and answer recall from 30.4% to 73.9% (Holm p < 0.001).
+- Claim checking dropped flagged unsupported numbers from 14/101 to 0/111, though the score-flag reduction (2/12 to 0/12, Holm p = 0.186) was not statistically significant. Manual review found 4 genuine fabricated claims among 27 flagged drafts (20 were regex false alarms). Unselective repair nearly doubled median latency (1.90x, +95.0% tokens, 17/72 trimmed).
 
----
+## License & citation
 
-## Citation & License
-
-Released under the [MIT License](LICENSE). Citation metadata is provided in [`CITATION.cff`](CITATION.cff) and [`.zenodo.json`](.zenodo.json) for Zenodo archiving.
+See [LICENSE](LICENSE) for terms (all rights reserved). Citation metadata is in [CITATION.cff](CITATION.cff) and [.zenodo.json](.zenodo.json).

@@ -21,7 +21,7 @@ def synthetic_data_dir():
     return SYNTHETIC_DIR
 
 
-# ---------- Semantic type inference ----------
+# Semantic type inference
 
 def test_infer_boolean_from_yes_no(service):
     s = pd.Series(["Yes", "No", "Yes", "No"], dtype="string")
@@ -61,7 +61,7 @@ def test_infer_text_for_long_strings(service):
     assert service._infer_semantic_type(s, "Notes") == "text"
 
 
-# ---------- Numerical profiling ----------
+# Numerical profiling
 
 def test_profile_numerical_stats(service):
     s = pd.Series([1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0])
@@ -89,7 +89,7 @@ def test_profile_numerical_all_null(service):
     assert stats.max is None
 
 
-# ---------- Categorical profiling ----------
+# Categorical profiling
 
 def test_profile_categorical_top_categories(service):
     s = pd.Series(["A", "A", "A", "B", "B", "C"], dtype="string")
@@ -109,7 +109,7 @@ def test_profile_categorical_high_cardinality(service):
     assert len(stats.top_categories) == 10
 
 
-# ---------- Correlation matrix ----------
+# Correlation matrix
 
 def test_correlation_matrix_shape_and_nan_cleanup(service):
     df = pd.DataFrame({
@@ -125,7 +125,7 @@ def test_correlation_matrix_shape_and_nan_cleanup(service):
     assert corr["a"]["constant"] == 0.0
 
 
-# ---------- Datetime profiling ----------
+# Datetime profiling
 
 def test_profile_datetime(service):
     s = pd.Series(["2020-01-01", "2020-01-15", "2020-02-01"], dtype="string")
@@ -135,7 +135,7 @@ def test_profile_datetime(service):
     assert stats.date_range_days == 31
 
 
-# ---------- End-to-end profiling on real synthetic CSVs ----------
+# End-to-end profiling on real synthetic CSVs
 
 async def _profile_csv(service_db, csv_name):
     csv_path = os.path.join(SYNTHETIC_DIR, csv_name)

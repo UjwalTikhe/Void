@@ -81,7 +81,7 @@ class SingleLineTopBar(QWidget):
         self._add_sidebar_toggle(layout)
         
         # Menu bar holder: populated by attach_menu_bar so menus and navigation arrows
-        # sit inline in target order: File | Edit | Selection | View | Go | Run | Terminal | Help | ← | →
+        # sit inline in target order: File | Edit | Selection | View | Go | Run | Terminal | Help | <- | ->
         self._menu_holder = QWidget()
         self._menu_holder.setFixedHeight(36)
         self._menu_layout = QHBoxLayout(self._menu_holder)

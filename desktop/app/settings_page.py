@@ -102,9 +102,7 @@ class SettingsPage(QWidget):
         self.load_settings(self._settings)
         self._loading = False
 
-    # ------------------------------------------------------------------
     # Public API
-    # ------------------------------------------------------------------
     def load_settings(self, settings: AppSettings) -> None:
         """Populate every control from ``settings`` without emitting changes."""
         self._loading = True
@@ -165,9 +163,7 @@ class SettingsPage(QWidget):
             name = "profile"
         self.nav.setCurrentRow(SECTIONS.index(name))
 
-    # ------------------------------------------------------------------
     # Construction
-    # ------------------------------------------------------------------
     def _build_nav_column(self) -> QWidget:
         column = QWidget()
         layout = QVBoxLayout(column)
@@ -263,7 +259,7 @@ class SettingsPage(QWidget):
         style.unpolish(widget)
         style.polish(widget)
 
-    # ---- Profile -------------------------------------------------------
+    # Profile
     def _profile_section(self) -> QWidget:
         page, layout = self._section_scaffold()
 
@@ -368,7 +364,7 @@ class SettingsPage(QWidget):
             self.sign_in_button.setVisible(True)
             self.sign_out_button.setVisible(False)
 
-    # ---- Appearance ----------------------------------------------------
+    # Appearance
     def _appearance_section(self) -> QWidget:
         page, layout = self._section_scaffold()
 
@@ -479,7 +475,7 @@ class SettingsPage(QWidget):
                 button.setChecked(False)
             self._emit_change()
 
-    # ---- Server --------------------------------------------------------
+    # Server
     def _server_section(self) -> QWidget:
         page, layout = self._section_scaffold()
 
@@ -530,7 +526,7 @@ class SettingsPage(QWidget):
         self._repolish(self.connection_status)
         self.test_connection_requested.emit(url, float(self.server_timeout.value()))
 
-    # ---- Workspace -----------------------------------------------------
+    # Workspace
     def _workspace_section(self) -> QWidget:
         page, layout = self._section_scaffold()
 
@@ -561,7 +557,7 @@ class SettingsPage(QWidget):
         layout.addStretch()
         return self._scrollable(page)
 
-    # ---- Assistant -----------------------------------------------------
+    # Assistant
     def _assistant_section(self) -> QWidget:
         page, layout = self._section_scaffold()
 
@@ -591,7 +587,7 @@ class SettingsPage(QWidget):
         layout.addStretch()
         return self._scrollable(page)
 
-    # ---- About ---------------------------------------------------------
+    # About
     def _about_section(self) -> QWidget:
         page, layout = self._section_scaffold()
 
@@ -612,9 +608,7 @@ class SettingsPage(QWidget):
         layout.addStretch()
         return self._scrollable(page)
 
-    # ------------------------------------------------------------------
     # Change emission
-    # ------------------------------------------------------------------
     def _emit_change(self, *_args: object) -> None:
         if self._loading:
             return

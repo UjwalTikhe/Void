@@ -9,7 +9,7 @@ frontend.
 From the repository root on Windows:
 
 ```powershell
-cd D:\Capstone\Datamentor-AI\Project
+cd <repo-root>
 .\desktop\desktop_venv\Scripts\python.exe .\desktop\main.py
 ```
 
@@ -36,7 +36,7 @@ Remove-Item Env:QT_QPA_PLATFORM
 
 ## What works now
 
-- Dark IDE-inspired shell similar to the supplied reference image.
+- Dark IDE-inspired desktop shell.
 - Native project navigation and project creation.
 - Local CSV, TSV, and XLSX preview/profiling in a background worker thread.
 - Legacy `.xls` support when the optional `desktop[excel]` dependencies are installed.

@@ -77,7 +77,7 @@ class ChartService:
         self.analyses = AnalysisRepository(db)
         self.powerbi = PowerBIService(db)
 
-    # ---------------------------------------------------------------- sources
+    # sources
 
     async def resolve_dataset(self, project_id: str, user_id: str, dataset_id: str | None):
         """The file to chart: the one asked for, else this project's newest."""
@@ -198,7 +198,7 @@ class ChartService:
             raise ChartSourceError("The file behind this chart has been deleted, so it cannot be redrawn.")
         return await self._dataset_source(dataset)
 
-    # ----------------------------------------------------------------- builds
+    # builds
 
     async def build_from_message(
         self,
@@ -341,7 +341,7 @@ class ChartService:
         source = await self._source_for_chart(chart)
         return await self._render(chart, source)
 
-    # ---------------------------------------------------------------- helpers
+    # helpers
 
     async def _owned_chart(self, chart_id: str, user_id: str) -> ChartModel:
         chart = await self.charts.find_for_user(chart_id, str(user_id))

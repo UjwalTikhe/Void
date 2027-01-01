@@ -36,7 +36,7 @@ def _intent(**kwargs):
     return IntentModel(**base)
 
 
-# ---------- End-to-end on synthetic churn CSV ----------
+# End-to-end on synthetic churn CSV
 
 @pytest.mark.asyncio
 async def test_churn_pipeline_problems(service):
@@ -62,7 +62,7 @@ async def test_churn_pipeline_problems(service):
     assert ranks == sorted(ranks, reverse=True)
 
 
-# ---------- Unit mappings ----------
+# Unit mappings
 
 def test_missing_issues_aggregate_into_one_problem(service):
     issues = [

@@ -533,7 +533,6 @@ class ChatView(QScrollArea):
             }}
         """)
 
-    # ------------------------------------------------------------------
     def _build_empty_state(self) -> QWidget:
         box = QWidget()
         box.setStyleSheet("background: transparent; border: none;")
@@ -581,7 +580,6 @@ class ChatView(QScrollArea):
         self.apply_theme()
         return box
 
-    # ------------------------------------------------------------------
     def add_message(self, role: str, text: str, sources: list[str] | None = None,
                     grounded: bool = False, attachment: dict | None = None,
                     chart: dict | None = None, grounded_label: str = "Project data used") -> None:

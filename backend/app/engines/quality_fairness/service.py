@@ -84,7 +84,7 @@ class QualityFairnessService:
             engine_version=self.ENGINE_VERSION,
         )
 
-    # ---------- Data quality checks ----------
+    # Data quality checks
 
     def _check_missing(self, profile: DatasetProfileModel) -> list[QualityIssue]:
         issues = []
@@ -317,7 +317,7 @@ class QualityFairnessService:
                 ))
         return issues
 
-    # ---------- Fairness ----------
+    # Fairness
 
     def _detect_sensitive_attributes(
         self, profile: DatasetProfileModel, target_column: str | None
@@ -397,7 +397,7 @@ class QualityFairnessService:
                 return preferred
         return vals[-1]
 
-    # ---------- Scoring ----------
+    # Scoring
 
     def _compute_score(self, issues: list[QualityIssue], fairness: list[FairnessFinding]) -> float:
         score = 100.0

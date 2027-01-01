@@ -21,7 +21,7 @@ import pandas as pd
 from app.services.gendata.intent_parser import Domain, GenerationIntent, MLTask
 
 
-# ── Generation Result ────────────────────────────────────────────────────────
+# Generation Result
 
 @dataclass
 class GenerationResult:
@@ -33,7 +33,7 @@ class GenerationResult:
     generation_meta: dict = field(default_factory=dict)
 
 
-# ── Feature Template ─────────────────────────────────────────────────────────
+# Feature Template
 
 @dataclass(frozen=True, slots=True)
 class _Feat:
@@ -52,7 +52,7 @@ class _Template:
     target_range: tuple[float, float] = (0.0, 100.0)
 
 
-# ── REGRESSION TEMPLATES ─────────────────────────────────────────────────────
+# REGRESSION TEMPLATES
 
 _REG: dict[Domain, list[_Template]] = {
     Domain.REAL_ESTATE: [
@@ -204,7 +204,7 @@ _REG: dict[Domain, list[_Template]] = {
     ],
 }
 
-# ── BINARY CLASSIFICATION TEMPLATES ──────────────────────────────────────────
+# BINARY CLASSIFICATION TEMPLATES
 
 _BIN: dict[Domain, list[_Template]] = {
     Domain.FINANCE: [
@@ -284,7 +284,7 @@ _BIN: dict[Domain, list[_Template]] = {
     ],
 }
 
-# ── MULTICLASS TEMPLATES ─────────────────────────────────────────────────────
+# MULTICLASS TEMPLATES
 
 _MULTI: dict[Domain, list[_Template]] = {
     Domain.E_COMMERCE: [
@@ -338,7 +338,7 @@ _MULTI: dict[Domain, list[_Template]] = {
 }
 
 
-# ── VECTORISED GENERATION CORE ───────────────────────────────────────────────
+# VECTORISED GENERATION CORE
 
 def _clamp(n: int) -> int:
     return max(30, min(50, n))
@@ -382,7 +382,7 @@ class DatasetGenerator:
         }
         return dispatch.get(intent.task, self._general)(intent)
 
-    # ── Regression ───────────────────────────────────────────────────────
+    # Regression
 
     def _regression(self, intent: GenerationIntent) -> GenerationResult:
         n = _clamp(intent.n_rows)
@@ -397,7 +397,7 @@ class DatasetGenerator:
         lo, hi = tmpl.target_range
         t = lo + (combo - combo.min()) / (combo.max() - combo.min() + 1e-9) * (hi - lo)
 
-        # Realistic heteroscedastic noise (larger values → slightly more noise)
+        # Realistic heteroscedastic noise (larger values -> slightly more noise)
         noise_scale = (hi - lo) * 0.025
         noise = self._rng.normal(0, noise_scale, size=n)
         t = np.round(t + noise, 2)
@@ -426,7 +426,7 @@ class DatasetGenerator:
             },
         )
 
-    # ── Binary Classification ────────────────────────────────────────────
+    # Binary Classification
 
     def _binary(self, intent: GenerationIntent) -> GenerationResult:
         n = _clamp(intent.n_rows)
@@ -465,7 +465,7 @@ class DatasetGenerator:
             },
         )
 
-    # ── Multiclass Classification ────────────────────────────────────────
+    # Multiclass Classification
 
     def _multiclass(self, intent: GenerationIntent) -> GenerationResult:
         n = _clamp(intent.n_rows)
@@ -507,7 +507,7 @@ class DatasetGenerator:
             },
         )
 
-    # ── Clustering ───────────────────────────────────────────────────────
+    # Clustering
 
     def _clustering(self, intent: GenerationIntent) -> GenerationResult:
         n = _clamp(intent.n_rows)
@@ -563,7 +563,7 @@ class DatasetGenerator:
             },
         )
 
-    # ── Time Series ──────────────────────────────────────────────────────
+    # Time Series
 
     def _time_series(self, intent: GenerationIntent) -> GenerationResult:
         n = _clamp(intent.n_rows)
@@ -607,7 +607,7 @@ class DatasetGenerator:
             },
         )
 
-    # ── General Tabular ──────────────────────────────────────────────────
+    # General Tabular
 
     def _general(self, intent: GenerationIntent) -> GenerationResult:
         fallback = GenerationIntent(
@@ -620,7 +620,7 @@ class DatasetGenerator:
         result.description = result.description.replace("Regression", "General Tabular")
         return result
 
-    # ── Template Selection ───────────────────────────────────────────────
+    # Template Selection
 
     def _pick(self, domain: Domain, registry: dict) -> _Template:
         """Pick a template: domain-specific if available, else random fallback."""

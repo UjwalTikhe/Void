@@ -74,9 +74,7 @@ class OKFDatasetCompiler:
             "compiled_at": dataset.get("profiled_at", ""),
         }
 
-    # ------------------------------------------------------------------
     # Dossier Generators
-    # ------------------------------------------------------------------
 
     def _generate_overview(self, dataset: dict[str, Any]) -> str:
         filename = dataset.get("filename", "Dataset")
@@ -469,9 +467,7 @@ class OKFDatasetCompiler:
 
         return "\n".join(lines)
 
-    # ------------------------------------------------------------------
     # Heuristic Detection Helpers
-    # ------------------------------------------------------------------
 
     def _detect_target(self, dataset: dict[str, Any]) -> dict[str, Any]:
         columns = dataset.get("columns", [])

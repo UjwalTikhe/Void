@@ -1,4 +1,5 @@
 import json
+from pathlib import Path
 import time
 import uuid
 import urllib.request
@@ -84,7 +85,7 @@ code, ds_list = call("GET", f"/projects/{pid}/datasets", token=tok)
 ok &= check("list project datasets (empty)", code == 200 and ds_list == [], f"({code})")
 
 # 3. Upload CSV
-csv_path = r"D:\Capstone\Datamentor-AI\Project\datasets\synthetic\binary_classification.csv"
+csv_path = str(Path(__file__).resolve().parents[1] / "datasets" / "synthetic" / "binary_classification.csv")
 code, ds = call("POST", "/datasets/upload", form={"project_id": pid}, filepath=csv_path, token=tok)
 dsid = ds.get("id") if isinstance(ds, dict) else None
 ok &= check("upload dataset", code in (200, 201) and dsid, f"({code}) file={ds.get('original_filename')} status={ds.get('upload_status')}")

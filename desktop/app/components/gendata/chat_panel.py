@@ -40,7 +40,7 @@ from app.services.gendata.code_synthesizer import CodeSynthesizer
 from app.services.gendata.data_analyst import DataAnalyzer, AnalysisResult
 
 
-# ── Suggestion Chips ─────────────────────────────────────────────────────────
+# Suggestion Chips
 
 _GEN_SUGGESTIONS = [
     "Generate sample dataset for Linear Regression",
@@ -103,7 +103,7 @@ class FollowUpChip(QPushButton):
         """)
 
 
-# ── Markdown → HTML ──────────────────────────────────────────────────────────
+# Markdown -> HTML
 
 _BOLD_RE = re.compile(r'\*\*(.+?)\*\*')
 _CODE_RE = re.compile(r'`(.+?)`')
@@ -133,7 +133,7 @@ def _md_to_html(text: str) -> str:
     return "\n".join(out)
 
 
-# ── Chat Bubbles ─────────────────────────────────────────────────────────────
+# Chat Bubbles
 
 class UserBubble(QFrame):
     def __init__(self, text: str, parent=None):
@@ -265,7 +265,7 @@ class CopilotBubble(QFrame):
         )
 
 
-# ── Main Chat Panel ──────────────────────────────────────────────────────────
+# Main Chat Panel
 
 class GenDataChatPanel(QWidget):
     """Left-side chat panel — INSTANT responses (no QThread).
@@ -380,7 +380,7 @@ class GenDataChatPanel(QWidget):
 
         layout.addWidget(input_w)
 
-    # ── Public API ───────────────────────────────────────────────────────
+    # Public API
 
     def set_dataframe(self, df: Optional[pd.DataFrame]):
         self._current_df = df
@@ -393,7 +393,7 @@ class GenDataChatPanel(QWidget):
             self._data_dot.setToolTip("No data loaded")
             self.input_box.setPlaceholderText("Describe the dataset you need...")
 
-    # ── Welcome ──────────────────────────────────────────────────────────
+    # Welcome
 
     def _add_welcome(self):
         w = QLabel(
@@ -411,7 +411,7 @@ class GenDataChatPanel(QWidget):
             chip.clicked.connect(lambda _, t=text: self._submit(t))
             self.chat_layout.addWidget(chip)
 
-    # ── Core: Instant Submit ─────────────────────────────────────────────
+    # Core: Instant Submit
 
     def _on_send(self):
         text = self.input_box.text().strip()
@@ -473,7 +473,7 @@ class GenDataChatPanel(QWidget):
         except Exception as exc:
             self.chat_layout.addWidget(CopilotBubble(f"❌ Error: {exc}"))
 
-    # ── Helpers ───────────────────────────────────────────────────────────
+    # Helpers
 
     def _clear_chat(self):
         while self.chat_layout.count():

@@ -1,8 +1,5 @@
-﻿##############################################################
-#  DataMentor AI — One-Click Dev Startup Script
-#  Usage:  cd d:\Capstone\Datamentor-AI\Project
-#          .\start_dev.ps1
-##############################################################
+﻿# DataMentor AI dev launcher
+# Usage: .\start_dev.ps1
 
 $ErrorActionPreference = "Stop"
 $ProjectDir = Split-Path -Parent $MyInvocation.MyCommand.Path
@@ -13,7 +10,7 @@ Write-Host "   DataMentor AI — Dev Launcher"      -ForegroundColor Cyan
 Write-Host "====================================" -ForegroundColor Cyan
 Write-Host ""
 
-# ── 1. Check Docker Desktop ──────────────────────────────────
+# 1. Check Docker Desktop
 Write-Host "[1/4] Checking Docker Desktop..." -ForegroundColor Yellow
 $dockerRunning = $false
 try {
@@ -45,7 +42,7 @@ if (-not $dockerRunning) {
 }
 Write-Host "  Docker Desktop is running." -ForegroundColor Green
 
-# ── 2. Check/Start Ollama ────────────────────────────────────
+# 2. Check/Start Ollama
 Write-Host ""
 Write-Host "[2/4] Checking Ollama..." -ForegroundColor Yellow
 $ollamaProc = Get-Process -Name "ollama" -ErrorAction SilentlyContinue
@@ -64,7 +61,7 @@ if (-not $ollamaProc) {
     Write-Host "  Ollama is already running." -ForegroundColor Green
 }
 
-# ── 3. Pull model if needed ──────────────────────────────────
+# 3. Pull model if needed
 Write-Host ""
 Write-Host "[3/4] Ensuring llama3.2 model is available..." -ForegroundColor Yellow
 try {
@@ -80,7 +77,7 @@ try {
     Write-Host "  WARNING: Could not check Ollama models. Make sure Ollama is running." -ForegroundColor Red
 }
 
-# ── 4. Start all services via Docker Compose ─────────────────
+# 4. Start all services via Docker Compose
 Write-Host ""
 Write-Host "[4/4] Starting all services with Docker Compose..." -ForegroundColor Yellow
 Write-Host "  Services: MongoDB, Redis, Qdrant, Backend, Worker, Frontend" -ForegroundColor DarkGray
@@ -104,7 +101,7 @@ Write-Host "  View logs:  docker compose logs -f" -ForegroundColor DarkYellow
 Write-Host "  Stop all :  docker compose down"    -ForegroundColor DarkYellow
 Write-Host ""
 
-# ── Wait for backend health ──────────────────────────────────
+# Wait for backend health
 Write-Host "Waiting for backend to be ready..." -ForegroundColor Yellow
 $ready = $false
 for ($i = 0; $i -lt 30; $i++) {

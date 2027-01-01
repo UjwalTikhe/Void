@@ -27,7 +27,7 @@ import numpy as np
 import pandas as pd
 
 
-# ── Analysis Result ──────────────────────────────────────────────────────────
+# Analysis Result
 
 @dataclass
 class AnalysisResult:
@@ -38,7 +38,7 @@ class AnalysisResult:
     code: str = ""        # optional pandas code that produced the result
 
 
-# ── Intent Detection ─────────────────────────────────────────────────────────
+# Intent Detection
 
 class _QueryType:
     MAX = "max"
@@ -186,7 +186,7 @@ def _format_number(val, precision: int = 2) -> str:
     return str(val)
 
 
-# ── Main Analyzer ────────────────────────────────────────────────────────────
+# Main Analyzer
 
 class DataAnalyzer:
     """Analyzes a DataFrame and answers natural-language questions."""
@@ -266,7 +266,7 @@ class DataAnalyzer:
 
         return False
 
-    # ── Stat Handlers ────────────────────────────────────────────────────
+    # Stat Handlers
 
     @staticmethod
     def _analyze_max(df: pd.DataFrame, column: Optional[str], prompt: str) -> AnalysisResult:
@@ -332,7 +332,7 @@ class DataAnalyzer:
                 code=code,
             )
         else:
-            # No specific column — find max across all numeric columns
+            # No specific column - find max across all numeric columns
             numeric_cols = df.select_dtypes(include="number").columns
             if len(numeric_cols) == 0:
                 return AnalysisResult(

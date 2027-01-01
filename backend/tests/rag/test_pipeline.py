@@ -43,7 +43,7 @@ def chunk(chunk_id: str, content: str, score: float = 0.0, **metadata) -> RAGChu
     return RAGChunk(id=chunk_id, content=content, source="test", score=score, metadata=metadata)
 
 
-# --- Stage 1: ingest -------------------------------------------------------
+# Stage 1: ingest
 
 
 def test_a_chunk_keeps_its_whole_section_and_heading_path():
@@ -108,7 +108,7 @@ def test_the_shared_corpus_never_contains_a_projects_own_data(tmp_path):
     assert all(chunk.source != "dataset_dossier" for chunk in load_chunks())
 
 
-# --- Stage 2: index --------------------------------------------------------
+# Stage 2: index
 
 
 def test_reindexing_replaces_a_chunk_instead_of_duplicating_it():
@@ -139,7 +139,7 @@ async def test_the_index_holds_every_ingested_chunk(pipeline):
     assert any(c.source == "okf_fused_bundle" for c in pipeline.chunks)
 
 
-# --- Stage 3: hybrid retrieval ---------------------------------------------
+# Stage 3: hybrid retrieval
 
 
 def test_bm25_finds_the_rare_exact_term():
@@ -190,7 +190,7 @@ async def test_both_halves_contribute_to_the_fused_ranking(pipeline):
     assert all(results[i].score >= results[i + 1].score for i in range(len(results) - 1))
 
 
-# --- Stage 4: OKF fusion ---------------------------------------------------
+# Stage 4: OKF fusion
 
 
 async def test_a_catalogue_chunk_carries_the_exception_from_another_page(pipeline):
@@ -229,7 +229,7 @@ async def test_no_exception_is_invented_when_the_data_is_clean(pipeline):
     assert pipeline.okf_engine.evaluate_active_exceptions(document, {"missing_percentage": 3.0}) == []
 
 
-# --- Stage 5: re-rank ------------------------------------------------------
+# Stage 5: re-rank
 
 
 def test_signals_are_read_from_a_real_profile():
@@ -337,7 +337,7 @@ def test_one_topic_cannot_fill_every_slot():
     assert penalties[0] > penalties[1] > penalties[2]
 
 
-# --- Stage 6: compose ------------------------------------------------------
+# Stage 6: compose
 
 
 def test_passages_are_numbered_and_cited_by_name():
@@ -387,7 +387,7 @@ def test_an_okf_citation_names_both_pages():
     assert short_label(fused) == "Numerical Missing Value Imputation (p. 2, 5)"
 
 
-# --- Stage 7: verify -------------------------------------------------------
+# Stage 7: verify
 
 
 def test_a_reported_score_is_a_violation_even_when_the_metric_is_real():
@@ -650,7 +650,7 @@ def test_a_metric_with_a_figure_is_a_claim_but_a_metric_alone_is_not():
     assert is_performance_claim("There are 1,000 rows.") is False
 
 
-# --- The stages together ---------------------------------------------------
+# The stages together
 
 
 async def test_a_dataset_question_retrieves_the_rule_and_its_triggered_exception(pipeline):

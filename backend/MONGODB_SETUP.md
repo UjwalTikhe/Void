@@ -96,7 +96,7 @@ mongod --dbpath "C:\data\db"
 Run the seed script to add the user account:
 
 ```bash
-cd D:\Capstone\Datamentor-AI\Project\backend
+cd backend
 .venv\Scripts\python.exe -m app.db.seed_database
 ```
 

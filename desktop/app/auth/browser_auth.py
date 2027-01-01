@@ -710,9 +710,7 @@ class BrowserAuthService(QObject):
             self.current_name = name or email.split("@")[0]
             self.current_token = token
 
-    # ------------------------------------------------------------------
     # Session persistence
-    # ------------------------------------------------------------------
     @property
     def session_path(self) -> Path:
         return Path.home() / ".datamentor" / "session.json"

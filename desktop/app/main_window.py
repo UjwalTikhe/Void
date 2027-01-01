@@ -1427,9 +1427,7 @@ class MainWindow(QMainWindow):
                 QPushButton:hover {{ background: {hover_bg}; border-color: #d97706; }}
             """)
 
-    # ------------------------------------------------------------------
     # IDE Topbar construction (single-line topbar)
-    # ------------------------------------------------------------------
     def _build_ide_topbar(self) -> None:
         """Build the professional single-line IDE topbar."""
         # First, create the toolbar actions needed by the shell
@@ -1816,9 +1814,7 @@ class MainWindow(QMainWindow):
             category="Help"
         ))
 
-    # ------------------------------------------------------------------
     # Bottom-left account hub
-    # ------------------------------------------------------------------
     def _build_account_hub(self) -> QWidget:
         """Qoder-style account chip pinned to the bottom of the left panel."""
         hub = QFrame()
@@ -2791,9 +2787,7 @@ class MainWindow(QMainWindow):
         status.addPermanentWidget(self.profile_progress)
 
 
-    # ------------------------------------------------------------------
     # Project and dataset actions
-    # ------------------------------------------------------------------
     def _load_projects(self, select_id: Optional[str] = None) -> None:
         try:
             projects = self.store.list_projects()
@@ -3083,9 +3077,7 @@ class MainWindow(QMainWindow):
         self._set_status("Dataset profiling failed")
         QMessageBox.warning(self, "Could not read dataset", message)
 
-    # ------------------------------------------------------------------
     # Project rendering
-    # ------------------------------------------------------------------
     def _render_project(self, project_id: Optional[str]) -> None:
         if not project_id:
             return
@@ -3360,9 +3352,7 @@ class MainWindow(QMainWindow):
         self.project_table.resizeRowsToContents()
 
 
-    # ------------------------------------------------------------------
     # Assistant and session actions
-    # ------------------------------------------------------------------
     def _run_local_review(self) -> None:
         """Run a deterministic, local decision-support review."""
         project = self._selected_project()
@@ -3418,9 +3408,7 @@ class MainWindow(QMainWindow):
         self.center_stack.setCurrentWidget(self.welcome_page)
         self._add_to_navigation_history("welcome")
 
-    # ------------------------------------------------------------------
     # GenData Extension
-    # ------------------------------------------------------------------
 
     def _build_gendata_page(self) -> GenDataView:
         """Build the GenData split-screen extension page."""
@@ -4145,9 +4133,7 @@ class MainWindow(QMainWindow):
         project = self._selected_project()
         return _html_to_plain(self.companion.generate_response(text, project, self._chat_history))
 
-    # ------------------------------------------------------------------
     # Layout, dialogs, and authentication compatibility
-    # ------------------------------------------------------------------
     def _toggle_left_panel(self, checked: bool) -> None:
         self.left_panel.setVisible(checked)
         if hasattr(self, "toggle_left_action") and self.toggle_left_action.isChecked() != checked:

@@ -54,7 +54,7 @@ def df_of(csv_path):
     return load_dataframe(csv_path, "csv")
 
 
-# ---------- End-to-end plan on synthetic churn CSV ----------
+# End-to-end plan on synthetic churn CSV
 
 @pytest.mark.asyncio
 async def test_churn_plan_structure(service):
@@ -91,7 +91,7 @@ async def test_churn_plan_imputes_missing_columns(service):
     assert "Age" in imputed or "TotalCharges" in imputed
 
 
-# ---------- Unit: imputation strategy selection ----------
+# Unit: imputation strategy selection
 
 def _profile_with(columns):
     return DatasetProfileModel(dataset_id="d", row_count=100, column_count=len(columns),
@@ -125,7 +125,7 @@ def test_categorical_gets_mode(service):
     assert steps[0][3]["strategy"] == "mode"
 
 
-# ---------- Unit: encoding split ----------
+# Unit: encoding split
 
 def test_encoding_split_by_cardinality(service):
     profile = _profile_with([
@@ -155,7 +155,7 @@ def test_no_encoding_without_categoricals(service):
     assert service._encoding_steps(profile, {}, intent) == []
 
 
-# ---------- Preprocessing preview ----------
+# Preprocessing preview
 
 @pytest.mark.asyncio
 async def test_preview_applies_plan(preview_service):

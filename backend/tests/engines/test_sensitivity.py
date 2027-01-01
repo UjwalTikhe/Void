@@ -47,7 +47,7 @@ async def _churn_full_chain(db_name="sens_e2e"):
     return profile, quality, intent, plan, recs
 
 
-# ---------- End-to-end on synthetic churn CSV ----------
+# End-to-end on synthetic churn CSV
 
 @pytest.mark.asyncio
 async def test_churn_sensitivity(service):
@@ -76,7 +76,7 @@ async def test_interpretability_scenario_picks_explainable_model(service):
     assert CATALOGUE[scenario.top.algorithm_id].interpretability >= 3
 
 
-# ---------- Stability classification (pure) ----------
+# Stability classification (pure)
 
 def test_stable_when_all_scenarios_agree():
     stability, message = classify_stability(["a", "a", "a", "a"], {"a": "Model A"})
@@ -95,7 +95,7 @@ def test_volatile_with_three_or_more():
     assert "shortlist" in message
 
 
-# ---------- Clustering path ----------
+# Clustering path
 
 def test_clustering_scenarios_produce_tops(service):
     intent = IntentModel(problem_type="clustering", target_column=None, priority="balanced")

@@ -147,7 +147,7 @@ class DataFrameSession:
                 out.append(idx)
         return out
 
-    # --------------------------------------------------------- stack controls
+    # stack controls
 
     def undo(self) -> MutationResult:
         if not self._undo_stack:
@@ -177,7 +177,7 @@ class DataFrameSession:
             before,
         )
 
-    # --------------------------------------------------------- structured ops
+    # structured ops
 
     def remove_marked(self, selection: SelectionContext) -> MutationResult:
         idxs = self._valid_indices(selection)
@@ -499,7 +499,7 @@ class DataFrameSession:
                 lines.append(f"- `{col}`: **{s.nunique(dropna=True)}** unique · top: {top_str} ({miss} missing)")
         return self._receipt("inspect", "\n".join(lines), self.df.shape, changed=False)
 
-    # --------------------------------------------------------- NL dispatcher
+    # NL dispatcher
 
     def apply_command(self, message: str, selection: SelectionContext | None = None) -> MutationResult:
         """Execute a natural-language chart/dataset command deterministically."""

@@ -47,7 +47,7 @@ from PyQt6.QtWidgets import (
 from app.theme.dark_theme import DarkTheme
 
 
-# ── Helpers ──────────────────────────────────────────────────────────────────
+# Helpers
 
 def _col_letter(index: int) -> str:
     """Convert 0-based column index to Excel letter (0→A, 25→Z, 26→AA)."""
@@ -66,7 +66,7 @@ def _cell_address(row: int, col: int) -> str:
     return f"{_col_letter(col)}{row + 1}"
 
 
-# ── Sheet Data Model ─────────────────────────────────────────────────────────
+# Sheet Data Model
 
 class SheetModel:
     """In-memory representation of one spreadsheet sheet."""
@@ -78,7 +78,7 @@ class SheetModel:
         self.extra_cols: int = 26   # blank cols beyond data
 
 
-# ── Spreadsheet Grid Widget ──────────────────────────────────────────────────
+# Spreadsheet Grid Widget
 
 class SpreadsheetTable(QTableWidget):
     """Core table widget with Excel-style headers and navigation."""
@@ -244,7 +244,7 @@ class SpreadsheetTable(QTableWidget):
         return f"{len(df)} rows × {len(df.columns)} cols"
 
 
-# ── Formula / Cell Address Bar ───────────────────────────────────────────────
+# Formula / Cell Address Bar
 
 class FormulaBar(QWidget):
     """Cell address display + value/expression editor bar."""
@@ -318,7 +318,7 @@ class FormulaBar(QWidget):
         self.value_editor.setText(value)
 
 
-# ── Toolbar ──────────────────────────────────────────────────────────────────
+# Toolbar
 
 class SheetToolbar(QWidget):
     """Toolbar with file operations and formatting actions."""
@@ -472,7 +472,7 @@ class SheetToolbar(QWidget):
         layout.addWidget(self.analyze_btn)
 
 
-# ── Multi-Sheet Tab Bar ──────────────────────────────────────────────────────
+# Multi-Sheet Tab Bar
 
 class SheetTabBar(QWidget):
     """Bottom tab bar for multi-sheet support."""
@@ -550,7 +550,7 @@ class SheetTabBar(QWidget):
         return self.tab_bar.tabText(self.tab_bar.currentIndex())
 
 
-# ── Combined Spreadsheet Widget ──────────────────────────────────────────────
+# Combined Spreadsheet Widget
 
 class GenDataSheetGrid(QWidget):
     """Full spreadsheet panel: toolbar + formula bar + grid + tab bar.
@@ -599,7 +599,7 @@ class GenDataSheetGrid(QWidget):
         self._connect()
 
     def _connect(self):
-        # Formula bar ↔ grid sync
+        # Formula bar <-> grid sync
         self.table.cell_selected.connect(self.formula_bar.update_cell)
         self.formula_bar.value_edited.connect(self._on_formula_edit)
 
@@ -616,7 +616,7 @@ class GenDataSheetGrid(QWidget):
         self.sheet_tabs.sheet_changed.connect(self._on_sheet_changed)
         self.sheet_tabs.sheet_added.connect(self._on_sheet_added)
 
-    # ── Public API ───────────────────────────────────────────────────────
+    # Public API
 
     def load_dataframe(self, df: pd.DataFrame):
         """Load a DataFrame into the current sheet."""
@@ -629,7 +629,7 @@ class GenDataSheetGrid(QWidget):
         """Extract the current sheet data as a DataFrame."""
         return self.table.to_dataframe()
 
-    # ── Slots ────────────────────────────────────────────────────────────
+    # Slots
 
     def _on_formula_edit(self, value: str):
         row = self.table.currentRow()

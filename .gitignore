@@ -3,225 +3,73 @@ __pycache__/
 *.py[cod]
 *$py.class
 *.so
-.Python
 build/
-develop-eggs/
 dist/
-downloads/
-eggs/
-.eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
-wheels/
 *.egg-info/
-.installed.cfg
-*.egg
-MANIFEST
 .venv/
 venv/
-ENV/
 env/
-*.pyc
-*.pyo
-*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
 
-# Backend specific
-backend/.venv/
-backend/.pytest_cache/
-backend/.coverage
-backend/htmlcov/
-backend/.mypy_cache/
-backend/*.db
-backend/*.sqlite
-backend/uploads/
-backend/storage/
-backend/knowledge/dataset_okf/
-backend/data/
-backend/.env
-backend/.env.local
-backend/.env.*.local
-
-# Desktop specific
-desktop/.venv/
-desktop/desktop_venv/
-desktop/.pytest_cache/
-desktop/.coverage
-desktop/htmlcov/
-desktop/.mypy_cache/
-desktop/*.db
-desktop/*.sqlite
-desktop/uploads/
-desktop/storage/
-desktop/data/
-desktop/.env
-desktop/.env.local
-desktop/.env.*.local
-
-# Node.js / Frontend
+# Node / frontend
 node_modules/
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
-dist/
-dist-ssr/
-*.local
-.DS_Store
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
-
-# Frontend specific
-frontend/node_modules/
 frontend/dist/
 frontend/.vite/
 frontend/.turbo/
 frontend/.netlify/
-frontend/.env
-frontend/.env.local
-frontend/.env.*.local
-frontend/npm-debug.log*
-frontend/yarn-debug.log*
-frontend/yarn-error.log*
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
 
-# IDEs
+# Local config and secrets
+.env
+.env.local
+.env.*.local
+*.key
+*.pem
+*.cert
+*.crt
+
+# Runtime data and databases
+data/
+uploads/
+storage/
+backend/knowledge/dataset_okf/
+backend/data/
+desktop/data/
+desktop/desktop_venv/
+*.db
+*.sqlite
+!datasets/synthetic/
+!datasets/synthetic/*.csv
+
+# Keep brand logos in desktop/resources
+desktop/resources/*
+!desktop/resources/app_logo.png
+!desktop/resources/datamentor_logo.png
+
+# Docker / logs / temp files
+docker-compose.override.yml
+*.log
+logs/
+.tmp/
+.temp/
+.cache/
+*.bak
+
+# Editors and OS
 .vscode/
 !.vscode/settings.json
 !.vscode/extensions.json
 .idea/
 *.swp
 *.swo
-*~
-.cursor/
-.claude/
-.agents/
-
-# OS
 .DS_Store
-.DS_Store?
-._*
-.Spotlight-V100
-.Trashes
-ehthumbs.db
 Thumbs.db
 Desktop.ini
-
-# Environment
-.env
-.env.local
-.env.*.local
-.env.development.local
-.env.test.local
-.env.production.local
-*.key
-*.pem
-*.cert
-*.crt
-
-# Logs
-logs/
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-lerna-debug.log*
-pids/
-*.pid
-*.seed
-*.pid.lock
-
-# Testing
-coverage/
-.nyc_output/
-.pytest_cache/
-.coverage
-htmlcov/
-.tox/
-.hypothesis/
-.cache/
-.mypy_cache/
-.dmypy.json
-dmypy.json
-
-# Docker
-docker-compose.override.yml
-*.dockerignore
-
-# Data files
-data/
-uploads/
-storage/
-# Allow synthetic test datasets
-!datasets/synthetic/
-!datasets/synthetic/*.csv
-
-# Allow specific app logo file
-desktop/resources/*
-!desktop/resources/app_logo.png
-!desktop/resources/datamentor_logo.png
-
-# Build artifacts
-build/
-*.tgz
-*.tar.gz
-
-# Misc
-.cache/
-.temp/
-.tmp/
-*.bak
-*.swp
-*~.nib
-
-# Portfolio & personal/non-research clutter
-*.tsbuildinfo
-Resume/
-cyber-blog/
-portfolio/
-agent/
-docs/
-skills-lock.json
-instruction.txt
-project_module.md
-DATA_SCIENCE_MASTER.md
-INSTALLATION.md
-AI_INSTALLATION_PROMPT.md
-CAPSTONE_FOCUSED_PLAN.md
-THINKING_MODEL_SETUP.md
-OLLAMA_IMPROVEMENTS.md
-TEACHER_COMMUNICATION.md
-DataMentor_AI_Implementation_Plan.pdf
-project report updated.pptx
-logo.png
-logo_new.png
-white-pointer.png
-
-# Study artifacts: keep raw logs & paper source, ignore backups/temp LaTeX builds
-!study/results/*.log
-!study/audit_evidence/*.log
-study/paper_v1_pilot/backup_pre_systems_revision/
-study/paper_v1_pilot/main_preview.pdf
-study/paper_v1_pilot/overleaf_bundle.zip
-study/paper_v1_pilot/*.aux
-study/paper_v1_pilot/*.bbl
-study/paper_v1_pilot/*.blg
-study/paper_v1_pilot/*.out
-study/paper_v1_pilot/*.toc
-study/paper_v1_pilot/*.fls
-study/paper_v1_pilot/*.fdb_latexmk
-study/study_qa_bundle.zip
-
-# Nested clones, agent worktrees, temp & cache folders
-desktop/datamentor-ai/
-.kilo/
-.ruff_cache/
-Useless/
-backend/.tmp/
-portfolio/2.obj
-

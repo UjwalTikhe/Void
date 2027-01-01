@@ -64,7 +64,7 @@ async def _churn_inputs(db_name="rec_e2e"):
     return profile, quality, intent, plan
 
 
-# ---------- End-to-end on synthetic churn CSV ----------
+# End-to-end on synthetic churn CSV
 
 @pytest.mark.asyncio
 async def test_churn_recommendations(service):
@@ -82,7 +82,7 @@ async def test_churn_recommendations(service):
         assert set(rec.required_preprocessing) <= actions
 
 
-# ---------- Task-type gating ----------
+# Task-type gating
 
 def test_regression_only_returns_regression_models(service):
     intent = IntentModel(problem_type="regression", target_column="Price", priority="balanced")
@@ -104,7 +104,7 @@ def test_time_series_matches_forecasting_algorithms(service):
     assert any(r.algorithm_id == "arima" for r in result.recommendations)
 
 
-# ---------- Priority shaping ----------
+# Priority shaping
 
 def test_interpretability_priority_favors_explainable_models(service):
     intent = IntentModel(problem_type="binary_classification", target_column="Churn",
@@ -122,7 +122,7 @@ def test_accuracy_priority_prefers_capacity_over_explainability(service):
     assert top.interpretability <= 3
 
 
-# ---------- Penalties and preprocessing intersection ----------
+# Penalties and preprocessing intersection
 
 def test_small_data_penalty_appears_in_caveats(service):
     intent = IntentModel(problem_type="binary_classification", target_column="Churn",

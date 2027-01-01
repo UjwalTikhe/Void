@@ -39,7 +39,7 @@ async def _detect(db_name: str, csv_name: str):
     return TargetDetectionService().detect(profile)
 
 
-# ---------- Synthetic CSVs ----------
+# Synthetic CSVs
 
 @pytest.mark.asyncio
 async def test_binary_classification_suggests_churn(service):
@@ -60,7 +60,7 @@ async def test_regression_suggests_price(service):
     assert result.suggested_problem_type == "regression"
 
 
-# ---------- Hand-built profiles ----------
+# Hand-built profiles
 
 def test_id_and_text_columns_excluded(service):
     profile = type("P", (), {

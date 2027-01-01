@@ -121,13 +121,13 @@ class GenDataView(QWidget):
         layout.addWidget(self.splitter, stretch=1)
 
     def _connect_signals(self):
-        # When chat generates data → load into spreadsheet + update chat context
+        # When chat generates data -> load into spreadsheet + update chat context
         self.chat_panel.data_generated.connect(self._on_data_generated)
 
-        # When user clicks "Analyze in DataMentor AI" → emit upward
+        # When user clicks "Analyze in DataMentor AI" -> emit upward
         self.sheet_grid.analyze_requested.connect(self.analyze_requested.emit)
 
-        # When spreadsheet data changes (import, edit, etc.) → update chat context
+        # When spreadsheet data changes (import, edit, etc.) -> update chat context
         self.sheet_grid.toolbar.import_clicked.connect(self._sync_data_to_chat)
         self.sheet_grid.toolbar.clear_clicked.connect(self._sync_data_to_chat)
         self.sheet_grid.toolbar.new_clicked.connect(self._sync_data_to_chat)

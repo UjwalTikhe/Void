@@ -19,9 +19,7 @@ from app.rag.schemas import RAGChunk
 from app.rag.verify import verify_claims
 
 
-# ---------------------------------------------------------------------------
 # 1. Valid derived baselines vs unsupported predictive performance claims
-# ---------------------------------------------------------------------------
 
 
 def test_valid_derived_majority_baseline_is_not_rejected():
@@ -78,9 +76,7 @@ def test_negated_performance_statement_is_not_falsely_flagged():
     assert res.ok, res.summary()
 
 
-# ---------------------------------------------------------------------------
 # 2. Hypotheticals vs disguised dataset forecasts
-# ---------------------------------------------------------------------------
 
 
 def test_marked_hypothetical_is_not_rejected():
@@ -106,9 +102,7 @@ def test_disguised_dataset_forecast_is_rejected():
     assert any(v.claim_type == "performance_metric" and v.status == "unsupported" for v in res.verdicts)
 
 
-# ---------------------------------------------------------------------------
 # 3. Scope mismatches & unit/denominator mismatches
-# ---------------------------------------------------------------------------
 
 
 def test_scope_mismatch_test_set_score_is_rejected():
@@ -138,9 +132,7 @@ def test_eq6_tolerance_accepts_close_rounding_and_rejects_large_drift():
     assert "12.0%" in bad.unsupported_figures
 
 
-# ---------------------------------------------------------------------------
 # 4. Citation integrity & lexical passage support
-# ---------------------------------------------------------------------------
 
 
 def test_citation_out_of_range_and_irrelevant_passage():
@@ -171,9 +163,7 @@ def test_citation_out_of_range_and_irrelevant_passage():
     assert res_ok.ok, res_ok.summary()
 
 
-# ---------------------------------------------------------------------------
 # 5. Conditional exception applicability & three-valued OKF logic
-# ---------------------------------------------------------------------------
 
 
 def test_verifier_flags_omitted_critical_exception():
@@ -311,9 +301,7 @@ def test_dataset_signals_exposes_column_missing_outliers_and_correlation():
     assert ctx["max_abs_correlation"] == pytest.approx(0.96)
 
 
-# ---------------------------------------------------------------------------
 # 6. Chunker catalogue.json schema fix & OllamaProvider seed propagation
-# ---------------------------------------------------------------------------
 
 
 def test_chunk_algorithm_reads_real_catalogue_schema():

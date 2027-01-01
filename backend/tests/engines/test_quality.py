@@ -36,7 +36,7 @@ def _issues(report, check):
     return [i for i in report.issues if i.check == check]
 
 
-# ---------- Report on real synthetic CSV ----------
+# Report on real synthetic CSV
 
 @pytest.mark.asyncio
 async def test_binary_classification_quality(service):
@@ -70,7 +70,7 @@ async def test_leakage_detects_high_cardinality_id(service):
     assert leakage
 
 
-# ---------- Individual checks against hand-built profiles ----------
+# Individual checks against hand-built profiles
 
 def _minimal_profile(columns, row_count=100, duplicate_rows=0, missing_cells_total=0,
                      missing_cells_percentage=0.0, duplicate_percentage=0.0,

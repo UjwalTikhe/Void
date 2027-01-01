@@ -1,12 +1,8 @@
-# Empirical Pilot Study — Complete Evidence Report & Error Analysis (Deliverables A–H)
+# Pilot Study Summary and Error Analysis
 
-> **Study Label:** `PILOT_BENCHMARK_NOT_FULL_20_DATASET_STUDY`  
-> **Parent Proposal:** `DATAMENTOR_RESEARCH_PAPER.pdf`  
-> **Scope Notice:** `d:\Capstone\Datamentor-AI\Report\main.tex` was **NOT** modified. Every reported number below traces directly to [raw_outputs.jsonl](results/raw_outputs.jsonl) via [compute_metrics.py](scripts/compute_metrics.py) (summarized in [metrics_summary.json](results/metrics_summary.json) and [RESULTS_TABLES.md](results/RESULTS_TABLES.md)).
+Every number below is computed from [raw_outputs.jsonl](raw_outputs.jsonl) by [compute_metrics.py](../scripts/compute_metrics.py) and summarized in [metrics_summary.json](metrics_summary.json) and [RESULTS_TABLES.md](RESULTS_TABLES.md).
 
----
-
-## Executive Summary
+## Summary
 
 Across **504 / 504 completed calls (0 errors)** on **6 held-out datasets** (`3` BSD-3-Clause `sklearn` + `3` controlled synthetic), **36 test questions**, **7 configurations**, and **2 seeds (`42`, `123`)** using **`llama3.2:latest` (`3.2B Q4_K_M`, digest `a80c4f17acd5...`)** under lexical-hybrid fallback (`BM25` + `HashingVectorizer`, `is_semantic=false`):
 
@@ -25,16 +21,16 @@ Across **504 / 504 completed calls (0 errors)** on **6 held-out datasets** (`3` 
 
 ## Separate Engineering Benchmark (NOT RAG Paper Evidence)
 
-| Component | Workload | Measured Time | Source Log | Scope |
-| :--- | :--- | :---: | :--- | :--- |
-| Backend `ProfilingService` | Synthetic `100,000 × 20` CSV (NumPy seed `42`) | **2.134 s** | [eng_bench_backend_100k_20c.log](audit_evidence/raw_logs/eng_bench_backend_100k_20c.log) | `ENGINEERING_ONLY_NOT_RAG_EVIDENCE` |
-| Desktop `WorkspaceStore` | Same `100,000 × 20` CSV (separate process) | **42.959 s** | [eng_bench_desktop_100k_20c.log](audit_evidence/raw_logs/eng_bench_desktop_100k_20c.log) | `ENGINEERING_ONLY_NOT_RAG_EVIDENCE` |
+| Component | Workload | Measured Time | Scope |
+| :--- | :--- | :---: | :--- |
+| Backend `ProfilingService` | Synthetic `100,000 × 20` CSV (NumPy seed `42`) | **2.134 s** | `ENGINEERING_ONLY_NOT_RAG_EVIDENCE` |
+| Desktop `WorkspaceStore` | Same `100,000 × 20` CSV (separate process) | **42.959 s** | `ENGINEERING_ONLY_NOT_RAG_EVIDENCE` |
 
-*Do not cite these timings as evidence for RAG, exception fusion, or hallucination prevention.* Reproducible via [reproduce_100k_profiling_benchmark.py](audit_evidence/reproduce_100k_profiling_benchmark.py).
+*Do not cite these timings as evidence for RAG, exception fusion, or hallucination prevention.* Reproducible via [bench_profiling_100k.py](../scripts/bench_profiling_100k.py).
 
 ---
 
-## Deliverable A — Claim-by-Claim Evidence Table (`DATAMENTOR_RESEARCH_PAPER.pdf`)
+## Implementation Status Summary
 
 | Paper Claim / Component | Phase 1 Status (Pre-Study) | Phase 3 / Pilot Status | Evidence (File:Line / Artifact) |
 | :--- | :--- | :--- | :--- |
@@ -51,29 +47,27 @@ Across **504 / 504 completed calls (0 errors)** on **6 held-out datasets** (`3` 
 
 ---
 
-## Deliverables B–F — Protocol, Deviations, Commands, Code Diff & Logs
+## Protocol, Deviations & Artifacts
 
-- **Frozen Protocol & Hashes (verified intact post-run):** [FROZEN_PROTOCOL.md](protocol/FROZEN_PROTOCOL.md), [protocol_config.json](protocol/protocol_config.json), [frozen_hashes.json](protocol/frozen_hashes.json), [dataset_manifest.json](data/dataset_manifest.json), [questions_dev.jsonl](data/questions_dev.jsonl), [questions_test.jsonl](data/questions_test.jsonl).
-- **Exact Reproduction Commands:** [REPRODUCE_COMMANDS.md](REPRODUCE_COMMANDS.md).
-- **Code Changes & Diffs:** [phase3_code_changes.md](audit_evidence/phase3_code_changes.md), [phase3_study_files.patch](audit_evidence/phase3_study_files.patch), [phase3_changes.patch](audit_evidence/phase3_changes.patch).
-- **Test Logs & Env:** [hardware_software_env.json](audit_evidence/hardware_software_env.json), [phase3_pytest_final.log](results/phase3_pytest_final.log) (**585 passed, 0 failed, 2 warnings in 194.86s**; re-verified `19 passed in 0.67s` on `test_study_verification.py` after dev-only marker tightening).
-- **Raw Machine-Readable Artifacts:** [raw_outputs.jsonl](results/raw_outputs.jsonl) (**504 unique calls, 504 OK, 0 errors**), [raw_outputs_dev.jsonl](results/raw_outputs_dev.jsonl), [run_manifest.json](results/run_manifest.json), [metrics_summary.json](results/metrics_summary.json), [RESULTS_TABLES.md](results/RESULTS_TABLES.md).
+- **Frozen Protocol & Hashes:** [FROZEN_PROTOCOL.md](../protocol/FROZEN_PROTOCOL.md), [protocol_config.json](../protocol/protocol_config.json), [frozen_hashes.json](../protocol/frozen_hashes.json).
+- **Reproduction Steps:** [study/README.md](../README.md).
+- **Environment Metadata:** [env.json](env.json) (`585` backend tests passing post-QA; `19` in `test_study_verification.py`).
+- **Raw Machine-Readable Artifacts:** [raw_outputs.jsonl](raw_outputs.jsonl) (**504 unique calls, 504 OK, 0 errors**), [raw_outputs_dev.jsonl](raw_outputs_dev.jsonl), [run_manifest.json](run_manifest.json), [metrics_summary.json](metrics_summary.json), [RESULTS_TABLES.md](RESULTS_TABLES.md).
 
 ### Deviations Log
 
 | Deviation | Stage | Impact / Disclosure |
 | :--- | :--- | :--- |
-| 6 datasets / 36 test questions / 2 seeds / 1 model (`llama3.2:latest`) / lexical fallback / no human κ | Phase 2 (pre-freeze) | Disclosed in `FROZEN_PROTOCOL.md`; labeled pilot, not full 20-dataset study. |
-| Tightened `exc_imbalance_accuracy_paradox` markers (removed bare `"f1"`, `"recall"`) | Post-`dev_01` smoke test, **before** any test call | Prevented echoing question words from counting as exception coverage; re-verified `19/19` unit tests passed. |
-| Run resumed cleanly after overnight pause (`66/504` → `504/504`) | Phase 4 runtime | Zero duplicated/corrupted rows (`504` unique `call_id`s); two logs preserved (`run_pilot_stdout.log`, `run_pilot_stdout_resume1.log`). |
-| Host sleep spike on single call `test__test_14__B__s42` (`7,239,520.96 ms` ≈ 2h) | Phase 4 runtime | Raw record preserved verbatim. Config `B` latency with/without outlier (`> 120,000 ms`, `n = 72` vs `n = 71`): median `15,179.1 ms` vs `15,054.2 ms`; mean `115,947.4 ms` vs `15,615.4 ms`; p95 (linear interpolation matching `compute_metrics.py`) `27,675.3 ms` vs `26,886.7 ms`; max `7,239,521.0 ms` vs `34,558.1 ms`. |
-| `Report/main.tex` untouched; revised manuscript written separately to `study/DATAMENTOR_RESEARCH_PAPER_REVISED.md` | Deliverable I | Honors explicit constraint not to edit `Report/main.tex`. |
+| 6 datasets / 36 test questions / 2 seeds / 1 model (`llama3.2:latest`) / lexical fallback / no human κ | Pre-freeze | Disclosed in `FROZEN_PROTOCOL.md`; pilot only, not a full multi-model benchmark. |
+| Tightened `exc_imbalance_accuracy_paradox` markers (removed bare `"f1"`, `"recall"`) | Post-`dev_01` smoke test, **before** any test call | Prevented echoing question words from counting as exception coverage; `19/19` unit tests passed. |
+| Run resumed cleanly after overnight pause (`66/504` → `504/504`) | Runtime | Zero duplicated/corrupted rows (`504` unique `call_id`s). |
+| Host sleep spike on single call `test__test_14__B__s42` (`7,239,520.96 ms` ≈ 2h) | Runtime | Raw record preserved verbatim. Config `B` latency with/without outlier (`> 120,000 ms`, `n = 72` vs `n = 71`): median `15,179.1 ms` vs `15,054.2 ms`; mean `115,947.4 ms` vs `15,615.4 ms`; p95 `27,675.3 ms` vs `26,886.7 ms`; max `7,239,521.0 ms` vs `34,558.1 ms`. |
 
 ---
 
-## Deliverable G — Results Summary
+## Results Summary
 
-Full tables (including per-category, LODO, latency/tokens, and `UNRUN` rows for `qwen2.5:7b` and `cloud_model`) are generated by [compute_metrics.py](scripts/compute_metrics.py) in [RESULTS_TABLES.md](results/RESULTS_TABLES.md).
+Full tables (including per-category, LODO, latency/tokens, and `UNRUN` rows for `qwen2.5:7b` and `cloud_model`) are generated by [compute_metrics.py](../scripts/compute_metrics.py) in [RESULTS_TABLES.md](RESULTS_TABLES.md).
 
 Key highlights (`llama3.2:latest`, `K = 6` dataset clusters, `B = 2,000` bootstrap draws, `seed = 20261227`):
 - `MHR_final` (`performance_boundaries`, `n = 12`): `A = 0.083 (1/12)`, `B = 0.083 (1/12)`, `B_matched = 0.250 (3/12)`, `B_src = 0.250 (3/12)`, `C = 0.167 (2/12)`, `D = 0.167 (2/12)`, `E = 0.000 (0/12)`. (`E − D = −0.1667`, 95% CI `[−0.3333, 0.0000]`, Holm `p = 0.186`.)
@@ -88,7 +82,7 @@ Key highlights (`llama3.2:latest`, `K = 6` dataset clusters, `B = 2,000` bootstr
 
 ---
 
-## Deliverable H — Error Analysis, Manual Audit & What Results Do / Do Not Establish
+## Error Analysis and Scope
 
 ### 1. Manual Precision Audit of Flagged Performance Claims (All 7 Configs)
 

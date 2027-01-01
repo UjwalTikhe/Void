@@ -419,7 +419,7 @@ class BIStudioView(QWidget):
         parent_layout.addWidget(box)
         return v
 
-    # --------------------------------------------------------- data loading
+    # data loading
 
     def load_dataframe(self, df: pd.DataFrame, name: str = "dataset") -> None:
         self._session = DataFrameSession(df, name=name)
@@ -489,7 +489,7 @@ class BIStudioView(QWidget):
         self.x_combo.blockSignals(False)
         self.y_combo.blockSignals(False)
 
-    # --------------------------------------------------------- rendering
+    # rendering
 
     def _current_request(self) -> ChartRequest:
         raw_limit = self.limit_combo.currentText()
@@ -550,7 +550,7 @@ class BIStudioView(QWidget):
         self.export_btn.setEnabled(True)
         self.analyze_btn.setEnabled(True)
 
-    # --------------------------------------------------------- interactions
+    # interactions
 
     def _on_selection_changed(self, selection: SelectionContext) -> None:
         self._selection = selection

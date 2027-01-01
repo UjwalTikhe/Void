@@ -271,9 +271,7 @@ class DataAnalystCompanion:
             retrieved_chunks=retrieved_chunks,
         )
 
-    # ------------------------------------------------------------------
     # Intent & Entity Parsing
-    # ------------------------------------------------------------------
 
     def _parse_intent(
         self, query: str, dataset: Optional[dict[str, Any]]
@@ -372,9 +370,7 @@ class DataAnalystCompanion:
 
         return "GENERAL_ANALYST_QUERY", 0.70, entities
 
-    # ------------------------------------------------------------------
     # Response assembly
-    # ------------------------------------------------------------------
 
     def _synthesize_companion_reply(
         self,
@@ -394,9 +390,7 @@ class DataAnalystCompanion:
         target_name = target_info.get("name")
         problem_type = okf_bundle.get("detected_problem_type", "analysis") if okf_bundle else "analysis"
 
-        # -------------------------------------------------------------
         # 1. GREETING & INTRO
-        # -------------------------------------------------------------
         if intent == "GREETING":
             if dataset:
                 return (
@@ -425,9 +419,7 @@ class DataAnalystCompanion:
                 "I recommend and explain; I do not train models or report accuracy."
             )
 
-        # -------------------------------------------------------------
         # 2. BEGINNER ROADMAP / CONFUSED
-        # -------------------------------------------------------------
         if intent == "BEGINNER_GUIDE":
             if not dataset:
                 return (
@@ -451,9 +443,7 @@ class DataAnalystCompanion:
                 f"<i>Tip: to see the quality audit, ask <b>'Is my data clean?'</b></i>"
             )
 
-        # -------------------------------------------------------------
         # 3. DATA QUALITY AUDIT
-        # -------------------------------------------------------------
         if intent == "DATA_QUALITY":
             if not dataset:
                 return "Please load a dataset first, and I will audit its missing values, duplicates, and cardinality anomalies."
@@ -479,9 +469,7 @@ class DataAnalystCompanion:
             res.append("Ask me: <i>'How should I preprocess these missing values?'</i> or <i>'Give me code to clean this'</i>!")
             return "".join(res)
 
-        # -------------------------------------------------------------
         # 4. TARGET & TASK BLUEPRINT
-        # -------------------------------------------------------------
         if intent == "TARGET_SELECTION":
             if not dataset:
                 return "Import a dataset and I'll analyze its columns to identify the most promising target variable!"
@@ -498,9 +486,7 @@ class DataAnalystCompanion:
                 f"Would you like me to recommend the best machine learning models for this task?"
             )
 
-        # -------------------------------------------------------------
         # 5. MODEL RECOMMENDATION & COMPARISON
-        # -------------------------------------------------------------
         if intent in ("MODEL_RECOMMENDATION", "MODEL_COMPARISON"):
             is_classif = "classification" in problem_type
 
@@ -536,9 +522,7 @@ class DataAnalystCompanion:
             ])
             return "".join(res)
 
-        # -------------------------------------------------------------
         # 6. Exceptions and pitfalls
-        # -------------------------------------------------------------
         if intent == "OKF_EXCEPTIONS":
             return (
                 f"<b>Exceptions and pitfalls that apply to {html.escape(filename)}:</b><br><br>"
@@ -559,9 +543,7 @@ class DataAnalystCompanion:
                 f"• <b>Exception</b>: If a column has outliers (like salaries or price), mean imputation creates artificial spikes. Use <b>median imputation</b> instead."
             )
 
-        # -------------------------------------------------------------
         # 7. PYTHON CODE REQUEST
-        # -------------------------------------------------------------
         if intent == "CODE_REQUEST":
             if not dataset:
                 return (
@@ -637,9 +619,7 @@ class DataAnalystCompanion:
                 f"Notice that the imputer and encoder are bundled inside <code>Pipeline</code> so distribution statistics never leak into the test fold!"
             )
 
-        # -------------------------------------------------------------
         # 8. SPECIFIC COLUMN INQUIRY
-        # -------------------------------------------------------------
         if intent == "COLUMN_INQUIRY" and entities.get("matched_columns"):
             col = entities["matched_columns"][0]
             col_name = col.get("name")
@@ -676,9 +656,7 @@ class DataAnalystCompanion:
             res.append(f"Would you like to know how to transform <code>{col_name}</code> for machine learning?")
             return "".join(res)
 
-        # -------------------------------------------------------------
         # 8b. DATASET SUBSET & REGIONAL / ENTITY INQUIRY (Web-Grounded)
-        # -------------------------------------------------------------
         if intent == "DATASET_SUBSET_INQUIRY":
             domain_info = WebSearchService.resolve_domain_or_search(query)
             target_entities = domain_info.get("entities", [])
@@ -757,9 +735,7 @@ class DataAnalystCompanion:
 
             return "".join(res)
 
-        # -------------------------------------------------------------
         # 9. CONCEPT EXPLANATION & ANALOGIES (ELI5)
-        # -------------------------------------------------------------
         if intent == "CONCEPT_EXPLANATION":
             sample_feats = [f"`{c.get('name')}`" for c in columns[:3]] if columns else ["`feature_1`", "`feature_2`"]
             sample_str = ", ".join(sample_feats)
@@ -777,9 +753,7 @@ class DataAnalystCompanion:
                 f"Want to know how this applies to any specific column or model in your data?"
             )
 
-        # -------------------------------------------------------------
         # 10. NEXT STEPS (Actionable Roadmap)
-        # -------------------------------------------------------------
         if intent == "NEXT_STEPS":
             if not dataset:
                 return "The first step is to import a dataset! Once loaded, we will audit data quality and train a baseline model."
@@ -799,9 +773,7 @@ class DataAnalystCompanion:
                 f"Ask me: <i>'Give me python code to run this pipeline'</i> and I'll generate the exact script!"
             )
 
-        # -------------------------------------------------------------
         # 11. General overview and fallback
-        # -------------------------------------------------------------
         if dataset:
             return (
                 f"<b>Analysis for {html.escape(filename)}:</b><br><br>"
